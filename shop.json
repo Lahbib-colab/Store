@@ -1,0 +1,10 @@
+{
+  "open": false,
+  "currency": "EUR",
+  "provider": "",
+  "providerIsSeller": true,
+  "seller": { "name": "", "status": "", "address": "", "email": "", "phone": "", "siret": "", "vat": "", "mediator": "" },
+  "host": { "name": "", "address": "", "phone": "" },
+  "updated": "",
+  "examples": { "mindflow-studio": 19.99, "bud-premium": 14.99, "ma-maison": 9.99, "lawnnotifier": 4.99 }
+}

@@ -58,6 +58,7 @@ nav button[aria-pressed=true]{background:#fff;color:var(--petrol)}
 
 </nav></header>
 
+<div id="pv" hidden><div class="w"><span>Aperçu de la boutique. Les prix sont des exemples, aucun achat n’est possible.</span><a href="#ouverture">Avant d’ouvrir</a></div></div>
 <main id="home">
 <section class="hero"><div class="w"><h1>Toutes mes apps, sur tous tes écrans</h1><p>Choisis ton appareil pour voir ce que tu peux y installer.</p>
 <div class="shelf" id="shelf">
@@ -88,7 +89,7 @@ footer{background:var(--petrol);color:#c3dad9;margin-top:72px}footer .w{padding-
 <section class="feat w" id="featw" hidden><h2>À la une</h2><div class="rail" id="feat" tabindex="0" aria-label="Apps à la une"></div></section>
 <section class="w"><div class="bar"><h2 id="lt">Toutes les apps</h2>
 <label class="se"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4"/></svg><input id="q" type="search" placeholder="Rechercher une app" aria-label="Rechercher"></label>
-<select id="cat" aria-label="Catégorie"></select><select id="sort" aria-label="Trier"><option value="new">Récentes</option><option value="az">De A à Z</option></select></div>
+<select id="cat" aria-label="Catégorie"></select><select id="sort" aria-label="Trier"><option value="new">Récentes</option><option value="az">De A à Z</option></select><select id="pay" aria-label="Prix" hidden><option value="">Tous les prix</option><option value="0">Gratuites</option><option value="1">Payantes</option></select></div>
 <div class="list" id="list"></div><div class="empty" id="empty"><h3>Chargement du catalogue…</h3></div></section>
 </main>
 
@@ -105,7 +106,14 @@ footer{background:var(--petrol);color:#c3dad9;margin-top:72px}footer .w{padding-
 details{font-size:15px;margin-top:6px}summary{cursor:pointer;min-height:36px;display:flex;align-items:center;color:var(--mute);text-decoration:underline;text-underline-offset:3px}ol{margin:4px 0 0;padding-left:22px}
 </style>
 <main id="det" hidden></main>
-<footer><div class="w"><b>Lahbib.AI Store</b><span>Développé par Lahbib.AI</span></div></footer>
+<style>
+#pv{background:var(--coral);color:#22100b}#pv .w{padding-block:12px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-weight:500}#pv a{font-weight:700;min-height:32px;display:inline-flex;align-items:center}
+.pr{font:800 34px/1 'Red Hat Display',sans-serif;letter-spacing:-.02em}.buy{background:var(--soft);border-radius:22px;padding:22px;display:grid;gap:12px}.buy .b{width:100%}.buy p{color:var(--mute);font-size:15px}
+.doc{max-width:780px;padding-top:28px}.doc h1{font-size:clamp(30px,5vw,44px);margin:10px 0 22px}.doc h2{font-size:22px;margin:30px 0 8px}.doc p,.doc li{max-width:68ch}.doc p+p{margin-top:10px}.doc ol,.doc ul{padding-left:22px;display:grid;gap:8px;font-size:16px}.doc>a:first-child{display:inline-flex;min-height:44px;align-items:center;font-weight:600}
+mark{background:#ffd9ce;color:#7a1f08;border-radius:5px;padding:1px 6px}footer nav{padding:0;display:flex;flex-wrap:wrap;gap:4px 20px}footer nav a{font:500 16px 'Red Hat Text',sans-serif;letter-spacing:0;margin:0;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+</style>
+<main id="doc" hidden></main>
+<footer><div class="w"><b>Lahbib.AI Store</b><nav id="legal" aria-label="Informations légales" hidden><a href="#achat">Comment acheter</a><a href="#cgv">Conditions de vente</a><a href="#mentions">Mentions légales</a></nav><span>Développé par Lahbib.AI</span></div></footer>
 
 <script>{
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),ok=u=>/^https:\/\//i.test(u||''),aid=x=>/^[\w./-]+$/.test(x||'')?x:'';
@@ -144,7 +152,14 @@ const svg=g=>`<svg viewBox="0 0 24 24" aria-hidden="true">${G[g]||G.star}</svg>`
 const icon=a=>`<div class="ic" style="${bg(a)}">${aid(a.icon)?`<img src="${aid(a.icon)}" alt="">`:svg(a.glyph)}</div>`;
 const has=(a,p)=>ok(a.links?.[p]?.url)||ok(a.web);
 const plats=a=>[...K.filter(p=>ok(a.links?.[p]?.url)).map(p=>P[p]),...(ok(a.web)?['Web']:[])].join(', ')||'Bientôt disponible';
-const go=a=>{const p=plat||me,u=a.links?.[p]?.url;return ok(u)?[u,'Obtenir']:ok(a.web)?[a.web,'Ouvrir']:null};
+const go=a=>{if(paid(a))return null;const p=plat||me,u=a.links?.[p]?.url;return ok(u)?[u,'Obtenir']:ok(a.web)?[a.web,'Ouvrir']:null};
+let shop={seller:{},host:{},examples:{}};const prev=new URLSearchParams(location.search).get('boutique')==='apercu';
+const NEED=[['seller.name','Ton nom ou ta raison sociale'],['seller.address','Ton adresse professionnelle'],['seller.email','Un e-mail de contact'],['seller.phone','Un numéro de téléphone'],['seller.siret','Ton numéro SIRET'],['seller.mediator','Ton médiateur de la consommation'],['host.name','Le nom de l’hébergeur du site'],['provider','Le prestataire de paiement'],['updated','La date de tes conditions de vente']];
+const val=k=>k.split('.').reduce((o,x)=>o?.[x],shop),miss=()=>NEED.filter(n=>!String(val(n[0])||'').trim());
+const on=()=>prev||(shop.open===true&&!miss().length);
+const price=a=>+a.price>0?+a.price:prev?+shop.examples?.[a.id]||0:0,paid=a=>on()&&price(a)>0;
+const eur=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:/^[A-Z]{3}$/.test(shop.currency)?shop.currency:'EUR'}).format(n)+'';
+const plan=a=>a.plan==='an'?'par an':a.plan==='mois'?'par mois':'Achat unique';
 const btn=(l,c='')=>`<a class="b ${c}" href="${E(l[0])}" target="_blank" rel="noopener">${l[1]}</a>`;
 
 function home(){
@@ -156,32 +171,41 @@ function home(){
  
  const F=A.filter(a=>a.feat&&(!plat||has(a,plat)));$('featw').hidden=!F.length||onlyFav||!!q;
  $('feat').innerHTML=F.map(a=>`<a class="fc" href="#app-${E(a.id)}" style="${bgd(a)}">${icon(a)}<h3>${E(a.name)}</h3><p>${E(a.tag)}</p></a>`).join('');
- const L=A.filter(a=>(!plat||has(a,plat))&&(!c||a.cat===c)&&(!onlyFav||fav.includes(a.id))&&(!q||[a.name,a.tag,a.cat,a.desc].join(' ').toLowerCase().includes(q)));
+ const L=A.filter(a=>(!plat||has(a,plat))&&(!c||a.cat===c)&&(!onlyFav||fav.includes(a.id))&&(!on()||!$('pay').value||paid(a)===($('pay').value==='1'))&&(!q||[a.name,a.tag,a.cat,a.desc].join(' ').toLowerCase().includes(q)));
  L.sort($('sort').value==='az'?(a,b)=>a.name.localeCompare(b.name,'fr'):(a,b)=>(b.at||0)-(a.at||0));
  $('lt').textContent=onlyFav?'Mes favoris':plat?'Apps pour '+P[plat]:'Toutes les apps';
  $('favb').setAttribute('aria-pressed',onlyFav);
- $('list').innerHTML=L.map(a=>{const l=go(a);return`<div class="row"><a href="#app-${E(a.id)}">${icon(a)}<div><h3>${E(a.name)}</h3><p>${E(a.tag)}</p><small>${E(plats(a))}</small></div></a>${l?btn(l,'g'):`<a class="b g" href="#app-${E(a.id)}">Voir</a>`}</div>`}).join('');
+ $('list').innerHTML=L.map(a=>{const l=go(a);return`<div class="row"><a href="#app-${E(a.id)}">${icon(a)}<div><h3>${E(a.name)}</h3><p>${E(a.tag)}</p><small>${E(plats(a))}</small></div></a>${l?btn(l,'g'):`<a class="b g" href="#app-${E(a.id)}">${paid(a)?E(eur(price(a))):'Voir'}</a>`}</div>`}).join('');
  $('empty').hidden=!!L.length;
  if(!L.length)$('empty').innerHTML=state==='load'?'<h3>Chargement du catalogue…</h3>':state==='off'?'<h3>Le catalogue ne s’affiche pas</h3>Vérifie ta connexion, puis recharge la page.':!A.length?'<h3>Le store est vide</h3>'+'Les premières apps arrivent bientôt.':onlyFav?'<h3>Aucun favori</h3>Ouvre une app et touche Favori pour la retrouver ici.':'<h3>Aucune app trouvée</h3>Essaie un autre mot, une autre catégorie ou un autre appareil.';
 }
+function buyb(a,c=''){return prev?`<a class="b ${c}" href="#achat">Acheter ${E(eur(price(a)))}</a>`:ok(a.buy)?btn([a.buy,'Acheter '+E(eur(price(a)))],c):'<span class="b g">Bientôt en vente</span>'}
+const v=(k,t)=>{const x=String(val(k)||'').trim();return x?E(x):`<mark>${t||NEED.find(n=>n[0]===k)?.[1]||'À compléter'}</mark>`},opt=(k,t)=>String(val(k)||'').trim()?`<br>${t}${E(val(k))}`:'';
+const D={
+achat:()=>`<h1>Comment acheter</h1><ol><li>Ouvre la fiche de l’app et vérifie qu’elle est compatible avec ton appareil.</li><li>Touche Acheter. Le paiement se fait sur la page sécurisée de ${v('provider')} : ce site ne voit jamais ta carte.</li><li>Tu reçois par e-mail ton reçu, le lien de téléchargement et ta clé de licence.</li><li>Installe l’app, puis colle ta clé au premier lancement.</li></ol><h2>Un problème avec ta commande ?</h2><p>Écris à ${v('seller.email')} avec le numéro de ton reçu.</p><h2>Changer d’avis</h2><p>Les règles de rétractation sont dans les <a href="#cgv">conditions de vente</a>.</p>`,
+cgv:()=>`<h1>Conditions de vente</h1><p>Mises à jour : ${v('updated')}</p><h2>Vendeur</h2><p>${v('seller.name')}, ${v('seller.address')}, SIRET ${v('seller.siret')}. Contact : ${v('seller.email')}.</p>${shop.providerIsSeller?`<p>La vente est conclue avec ${v('provider')}, revendeur officiel, qui encaisse le paiement, gère la TVA et émet le reçu. Ses propres conditions s’appliquent aussi au paiement.</p>`:''}<h2>Produits</h2><p>Les apps sont des logiciels à télécharger. Chaque fiche indique les fonctions, les systèmes compatibles et la version.</p><h2>Prix et paiement</h2><p>Les prix sont affichés en euros, toutes taxes comprises. Le paiement est dû à la commande. Pour un abonnement, la durée et le renouvellement sont rappelés avant le paiement.</p><h2>Livraison</h2><p>Le lien de téléchargement et la clé de licence sont envoyés par e-mail après le paiement.</p><h2>Licence</h2><p>L’achat donne un droit d’usage personnel. La revente et le partage de la clé sont interdits.</p><h2>Droit de rétractation</h2><p>Tu as 14 jours pour changer d’avis, sans te justifier. Ce droit prend fin si tu demandes à recevoir l’app tout de suite et que tu acceptes expressément d’y renoncer au moment de payer.</p><p>Pour l’exercer, écris à ${v('seller.email')}. Le remboursement est fait dans les 14 jours, avec le même moyen de paiement.</p><h2>Garanties</h2><p>Les apps bénéficient de la garantie légale de conformité des contenus numériques et de la garantie des vices cachés. En cas de défaut, tu peux demander la mise en conformité, puis une réduction du prix ou un remboursement.</p><h2>Litiges</h2><p>Écris d’abord à ${v('seller.email')}. Sans accord, tu peux saisir gratuitement le médiateur de la consommation : ${v('seller.mediator','Ton médiateur de la consommation')}. Le droit français s’applique.</p>`,
+mentions:()=>`<h1>Mentions légales</h1><h2>Éditeur du site</h2><p>${v('seller.name')}${opt('seller.status','')}<br>${v('seller.address')}<br>SIRET ${v('seller.siret')}${opt('seller.vat','TVA ')}<br>E-mail : ${v('seller.email')}<br>Téléphone : ${v('seller.phone')}</p><h2>Hébergeur</h2><p>${v('host.name')}${opt('host.address','')}${opt('host.phone','')}</p><h2>Données personnelles</h2><p>Ce site ne dépose pas de cookie publicitaire. Tes favoris restent dans ton navigateur. Il charge ses polices depuis Google Fonts et les numéros de version depuis GitHub, qui reçoivent ton adresse IP.</p><p>Lors d’un achat, tes données de paiement sont traitées par ${v('provider')}. Pour consulter, corriger ou supprimer tes données, écris à ${v('seller.email')}. Tu peux aussi t’adresser à la CNIL.</p>`,
+ouverture:()=>{const m=miss(),A=all(),np=A.filter(a=>!(+a.price>0)),nb=A.filter(a=>+a.price>0&&!ok(a.buy));return`<h1>Avant d’ouvrir la boutique</h1><h2>À remplir dans shop.json</h2>${m.length?`<ul>${m.map(n=>`<li>${n[1]}</li>`).join('')}</ul>`:'<p>Tout est rempli.</p>'}<h2>À remplir dans apps.json</h2><ul><li>Sans prix, donc gratuites : ${np.map(a=>E(a.name)).join(', ')||'aucune'}</li><li>Sans lien d’achat : ${nb.map(a=>E(a.name)).join(', ')||'aucune'}</li></ul><h2>Ensuite</h2><p>Passe « open » à true dans shop.json. Tant qu’une information manque dans shop.json, la boutique reste fermée et les apps restent gratuites.</p>`}};
 function detail(a){
  const l=go(a),f=fav.includes(a.id);
  const R=[...K.filter(p=>ok(a.links?.[p]?.url)).map(p=>({n:P[p],u:a.links[p].url,s:[a.links[p].ver&&'Version '+a.links[p].ver,a.links[p].req].filter(Boolean).join(', '),h:store.test(a.links[p].url)?null:H[p],t:'Obtenir'})),...(ok(a.web)?[{n:'Web app',u:a.web,s:'iPhone, Android, Mac et PC',h:H.web,t:'Ouvrir'}]:[])];
- $('det').innerHTML=`<div class="dh" style="${bgd(a)}"><div class="w"><a href="#store"><svg class="i" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>Toutes les apps</a><div class="dt">${icon(a)}<div><h1>${E(a.name)}</h1><p>${E(a.tag)}</p><div class="act">${l?btn(l):''}<button class="b g" data-fav="${E(a.id)}" aria-pressed="${f}">${f?'Retirer des favoris':'Favori'}</button></div></div></div></div></div>
+ $('det').innerHTML=`<div class="dh" style="${bgd(a)}"><div class="w"><a href="#store"><svg class="i" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>Toutes les apps</a><div class="dt">${icon(a)}<div><h1>${E(a.name)}</h1><p>${E(a.tag)}</p><div class="act">${paid(a)?buyb(a):l?btn(l):''}<button class="b g" data-fav="${E(a.id)}" aria-pressed="${f}">${f?'Retirer des favoris':'Favori'}</button></div></div></div></div></div>
  <div class="w db"><div>${a.shots?.length?`<section><h2>Aperçu</h2><div class="shots" tabindex="0" aria-label="Captures d’écran">${a.shots.map(x=>typeof x==='string'?{src:x}:x).filter(x=>aid(x.src)).map(x=>`<figure class="${+x.w>+x.h?'l':''}"><a href="${aid(x.src)}" target="_blank" rel="noopener" aria-label="Agrandir : ${E(x.title||a.name)}"><img src="${aid(x.src)}" ${+x.w&&+x.h?`width="${+x.w}" height="${+x.h}"`:''} loading="lazy" alt="${E(x.title||'Capture de '+a.name)}"></a>${x.title||x.text?`<figcaption><b>${E(x.title)}</b>${E(x.text)}</figcaption>`:''}</figure>`).join('')}</div><p class="note">${a.art?'':'Données d’exemple. '}Touche une image pour l’agrandir.</p></section>`:''}
  <section><h2>Description</h2><p class="tx">${E(a.desc||a.tag)}</p></section>${a.news?`<section><h2>Nouveautés</h2><p class="tx">${E(a.news)}</p></section>`:''}</div>
- <div><section><h2>Installer</h2>${R.map(r=>`<div class="pl"><div><span><b>${r.n}</b><small>${E(r.s)}</small></span>${btn([r.u,r.t],'g')}</div>${r.h?`<details><summary>Comment installer</summary><ol>${r.h.map(x=>`<li>${x}</li>`).join('')}</ol></details>`:''}</div>`).join('')||'<p>Bientôt disponible.</p>'}</section>${a.cat?`<section><h2>Catégorie</h2><p>${E(a.cat)}</p></section>`:''}</div></div>`;
+ <div>${paid(a)?`<section class="buy"><div class="pr">${E(eur(price(a)))}</div><p>${plan(a)}, prix TTC</p>${buyb(a,'c')}${ok(a.trial)?btn([a.trial,'Essayer gratuitement'],'g'):''}<p>Le téléchargement et la clé de licence arrivent par e-mail après le paiement. <a href="#achat">Comment acheter</a></p></section><section><h2>Compatible avec</h2>${R.map(r=>`<div class="pl"><div><span><b>${r.n}</b><small>${E(r.s)}</small></span></div></div>`).join('')}`:`<section><h2>Installer</h2>${R.map(r=>`<div class="pl"><div><span><b>${r.n}</b><small>${E(r.s)}</small></span>${btn([r.u,r.t],'g')}</div>${r.h?`<details><summary>Comment installer</summary><ol>${r.h.map(x=>`<li>${x}</li>`).join('')}</ol></details>`:''}</div>`).join('')||'<p>Bientôt disponible.</p>'}`}</section>${a.cat?`<section><h2>Catégorie</h2><p>${E(a.cat)}</p></section>`:''}</div></div>`;
 }
 let last=null;
 function render(){
  const m=location.hash.match(/^#app-([\w-]+)$/),a=m&&all().find(x=>x.id===m[1]);
- $('home').hidden=!!a;$('det').hidden=!a;if(a)detail(a);else home();
+ const o=on(),d=!a&&o&&D[location.hash.slice(1)];if(!prev&&location.hash==='#ouverture')location.hash='store';
+ $('pv').hidden=!prev;$('legal').hidden=$('pay').hidden=!o;$('doc').hidden=!d;if(d)$('doc').innerHTML=`<div class="w doc"><a href="#store">Toutes les apps</a>${d()}</div>`;
+ $('home').hidden=!!a||!!d;$('det').hidden=!a;if(a)detail(a);else if(!d)home();
  
- const k=a?a.id:'';if(last!==null&&last!==k)scrollTo(0,0);last=k;
+ const k=a?a.id:d?location.hash:'';if(last!==null&&last!==k)scrollTo(0,0);last=k;
 }
 addEventListener('hashchange',render);
 for(const i of['shelf','tabs'])$(i).addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;plat=b.dataset.p;home();if(i==='shelf')$('lt').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
-$('q').oninput=$('cat').onchange=$('sort').onchange=home;
+$('q').oninput=$('cat').onchange=$('sort').onchange=$('pay').onchange=home;
 $('favb').onclick=()=>{onlyFav=!onlyFav;if(location.hash.startsWith('#app-'))location.hash='store';else render();if(onlyFav)$('lt').scrollIntoView({block:'start'})};
 $('det').onclick=e=>{const f=e.target.closest('[data-fav]');
  if(f){const i=f.dataset.fav;fav=fav.includes(i)?fav.filter(x=>x!==i):[...fav,i];try{localStorage.setItem('store-fav',JSON.stringify(fav))}catch{}render()}};
@@ -198,6 +222,7 @@ async function fresh(){
  for(const l of L)for(const v of R[l.repo]||[]){const f=v.as.find(a=>a[0].toLowerCase().endsWith(l.file));if(f){l.url=f[1];l.ver=v.ver;break}}
  render()}
 async function data(){
+ try{const y=await fetch('shop.json',{cache:'no-cache'});if(y.ok)shop={...shop,...await y.json()}}catch{}
  try{const x=await fetch('apps.json',{cache:'no-cache'});if(!x.ok)throw 0;pub=(await x.json()).map((a,i)=>({at:-i,...a}));state='ok'}catch{state='off'}
  render();if(state==='ok')fresh()}
 render();data();

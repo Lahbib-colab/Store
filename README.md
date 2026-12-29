@@ -16,3 +16,23 @@ Tout se passe dans `apps.json`. Chaque app contient :
 - `links` : `ios`, `android`, `mac` ou `win`, avec `url`, `ver` et `req`
 
 Avec `repo` et `file` (par exemple `"Lahbib-colab/bud-premium"` et `".dmg"`), le store affiche tout seul la dernière version publiée dans GitHub Releases.
+
+## Boutique (fermée pour l'instant)
+
+Aperçu avec des prix d'exemple : https://lahbib-colab.github.io/Store/?boutique=apercu
+
+Dans `apps.json`, pour chaque app :
+
+- `price` : prix TTC, par exemple `14.99` ; `0` pour une app gratuite
+- `plan` : `unique`, `mois` ou `an`
+- `buy` : lien de paiement donné par ton prestataire ; `trial` : lien d'essai, facultatif
+
+Dans `shop.json` : tes informations de vendeur, l'hébergeur, le prestataire de paiement, puis `open` à `true`.
+La boutique reste fermée tant qu'une information obligatoire manque.
+
+Avant d'ouvrir :
+
+- Héberger le site ailleurs que sur GitHub Pages, qui interdit les sites de vente.
+- Retirer les fichiers des apps payantes des dépôts et des releases publics.
+- Faire relire les conditions de vente.
+- Ne jamais mettre de clé secrète de paiement dans ce dépôt.

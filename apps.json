@@ -60,7 +60,11 @@
         "title": "MindFlow Suivi sur iPhone",
         "text": "Le suivi de tes projets, adapté au téléphone."
       }
-    ]
+    ],
+    "price": 0,
+    "plan": "unique",
+    "buy": "",
+    "trial": ""
   },
   {
     "id": "bud-premium",
@@ -96,7 +100,11 @@
         "text": "BUD sourit, s’étonne, boude ou s’endort."
       }
     ],
-    "art": true
+    "art": true,
+    "price": 0,
+    "plan": "unique",
+    "buy": "",
+    "trial": ""
   },
   {
     "id": "lawnnotifier",
@@ -143,7 +151,11 @@
         "title": "Conseils",
         "text": "Des astuces adaptées à la saison."
       }
-    ]
+    ],
+    "price": 0,
+    "plan": "unique",
+    "buy": "",
+    "trial": ""
   },
   {
     "id": "ma-maison",
@@ -185,7 +197,11 @@
         "title": "Énergie",
         "text": "La consommation en direct, du jour et de la semaine."
       }
-    ]
+    ],
+    "price": 0,
+    "plan": "unique",
+    "buy": "",
+    "trial": ""
   },
   {
     "id": "friteuse-oleoclean",
@@ -220,6 +236,10 @@
         "title": "Suivi de l’huile",
         "text": "L’usure en un coup d’œil et le rappel de filtrage."
       }
-    ]
+    ],
+    "price": 0,
+    "plan": "unique",
+    "buy": "",
+    "trial": ""
   }
 ]
