@@ -1,0 +1,88 @@
+[
+  {
+    "id": "mindflow-studio",
+    "name": "MindFlow Studio",
+    "tag": "Cartes mentales et suivi de projets",
+    "cat": "Productivité",
+    "col": "#3a35c8",
+    "feat": true,
+    "desc": "Construis tes schémas en étoile, en arbre ou en organigramme, puis suis tes projets en tableau, en Kanban ou en chronologie.\n\nImporte tes dépôts GitHub en schémas. Sur iPhone et iPad, MindFlow Suivi reprend le suivi de tes projets, avec Handoff.",
+    "links": {
+      "mac": {
+        "url": "https://github.com/Lahbib-colab/MindFlowStudio/releases/download/v2.7.2/MindFlow_Studio.dmg",
+        "ver": "2.7.2",
+        "req": "macOS 10.15 ou plus",
+        "repo": "Lahbib-colab/MindFlowStudio",
+        "file": ".dmg"
+      },
+      "ios": {
+        "url": "https://github.com/Lahbib-colab/MindFlowStudio/releases/download/ios-v2.8.0/MindFlow_Suivi_iOS.ipa",
+        "ver": "2.8.0",
+        "req": "iOS 15 ou plus",
+        "repo": "Lahbib-colab/MindFlowStudio",
+        "file": ".ipa"
+      }
+    },
+    "icon": "icons/mindflow-studio.png"
+  },
+  {
+    "id": "bud-premium",
+    "name": "BUD Premium",
+    "tag": "Le compagnon qui vit dans le notch de ton Mac",
+    "cat": "Utilitaires",
+    "col": "#2a5c80",
+    "feat": true,
+    "desc": "BUDs, un petit compagnon blanc, vit dans le notch et déplie à la demande son tableau de bord : chat, courrier, musique, météo, maison connectée, stockage et nettoyage.\n\nÉcrit en Swift natif, sans télémétrie, pour Mac Intel et Apple Silicon.",
+    "links": {
+      "mac": {
+        "url": "https://github.com/Lahbib-colab/bud-premium/releases/download/v26.57/BUD-Premium-26.57.dmg",
+        "ver": "26.57",
+        "req": "macOS 12 ou plus",
+        "repo": "Lahbib-colab/bud-premium",
+        "file": ".dmg"
+      }
+    },
+    "icon": "icons/bud-premium.png"
+  },
+  {
+    "id": "lawnnotifier",
+    "name": "LawnNotifier",
+    "tag": "Planifie ta tonte et reçois un rappel",
+    "cat": "Maison et jardin",
+    "col": "#2c7a45",
+    "feat": true,
+    "web": "https://lahbib-colab.github.io/Garden2/",
+    "desc": "Planifie tes tontes selon la météo, reçois une notification le jour venu et garde l’historique.\n\nConseils de saison, export vers le calendrier et statistiques de tonte.",
+    "links": {
+      "ios": {
+        "repo": "Lahbib-colab/LawnNotifier",
+        "file": ".ipa"
+      }
+    },
+    "icon": "icons/lawnnotifier.png"
+  },
+  {
+    "id": "ma-maison",
+    "name": "Ma maison",
+    "tag": "Ta maison connectée en 3D",
+    "cat": "Maison et jardin",
+    "col": "#1f4fa8",
+    "feat": false,
+    "web": "https://lahbib-colab.github.io/Homekits/",
+    "desc": "Un tableau de bord domotique autour d’une maison 3D interactive.\n\nDessine ton plan, pièces, murs et meubles compris : la maison 3D se met à jour en direct. Fonctionne hors ligne.",
+    "links": {},
+    "icon": "icons/ma-maison.png"
+  },
+  {
+    "id": "friteuse-oleoclean",
+    "name": "Friteuse Oleoclean",
+    "tag": "Guide de friture et minuteur",
+    "cat": "Cuisine",
+    "col": "#4b6a7a",
+    "feat": false,
+    "web": "https://lahbib-colab.github.io/Tefal/index.html",
+    "desc": "Guide de cuisson, minuteur avec alerte et calculateur de quantité.\n\nSuit les cycles d’huile, rappelle le filtrage Oil Box et fonctionne hors ligne.",
+    "links": {},
+    "icon": "icons/friteuse-oleoclean.png"
+  }
+]

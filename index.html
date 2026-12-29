@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Lahbib.AI Store</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Toutes les applications Lahbib.AI pour iOS, Android, macOS, Windows et le web.">
+<meta property="og:title" content="Lahbib.AI Store"><meta property="og:description" content="Mes applications iOS, Android, macOS, Windows et web."><meta property="og:type" content="website"><meta property="og:image" content="https://lahbib-colab.github.io/Store/icons/store-512.png">
+<meta name="theme-color" content="#0c3a3e"><meta name="apple-mobile-web-app-title" content="Store">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/store-192.png"><link rel="apple-touch-icon" href="icons/store-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1718);--ink:light-dark(#101c1d,#eef5f4);--mute:light-dark(#546365,#9db1b1);--line:light-dark(#dde4e3,#21383a);--soft:light-dark(#eff3f2,#122628);--petrol:#0c3a3e;--coral:#ff6847;--cta:light-dark(#0c3a3e,#eef5f4);--ctaink:light-dark(#fff,#0c3a3e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:'Red Hat Display',system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(24px,3.4vw,32px)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.w{max-width:1240px;margin-inline:auto;padding-inline:max(16px,3vw)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:99px;background:var(--cta);color:var(--ctaink);font-weight:600;text-decoration:none;white-space:nowrap}
+.b.g{background:var(--soft);color:var(--ink)}.b.c{background:var(--coral);color:#22100b}
+.ic{display:grid;place-items:center;flex:none;aspect-ratio:1;border-radius:23%;overflow:hidden;color:#fff;box-shadow:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #0003}
+.ic svg{width:58%;height:58%}.ic img{width:100%;height:100%;object-fit:cover}
+svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.i{width:20px;height:20px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--petrol);color:#fff}
+nav{display:flex;align-items:center;gap:10px;padding-block:14px}
+nav a{font:800 19px 'Red Hat Display',sans-serif;text-decoration:none;margin-right:auto;letter-spacing:-.02em}
+nav button{color:#fff;min-height:44px;min-width:44px;padding:0 14px;border-radius:99px;background:#ffffff1c;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600}
+nav button[aria-pressed=true]{background:#fff;color:var(--petrol)}
+.hero{background:radial-gradient(60% 75% at 50% 0,#1f6a6c,#0c3a3e00),var(--petrol);color:#fff;text-align:center;overflow:hidden}
+.hero h1{font-size:clamp(32px,5.4vw,52px);line-height:1.04;padding-top:clamp(18px,4vw,44px)}
+.hero p{color:#c3dad9;margin:10px auto 0;max-width:46ch}
+.shelf{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,3vw,36px);max-width:900px;margin:clamp(24px,4vw,44px) auto 0}
+.dev{flex:2.15;padding:0;color:#fff;display:flex;flex-direction:column;align-items:center;transition:transform .25s}
+.dev.ph{flex:1}.dev:hover{transform:translateY(-5px)}
+.sc{width:100%;container-type:inline-size;background:#060f10;border:clamp(2px,.45vw,5px) solid #a9bcbb;aspect-ratio:1/2.02;border-radius:clamp(9px,2vw,24px);position:relative;overflow:hidden}
+.scr{position:absolute;inset:0;padding:17cqw 9cqw 0;display:grid;grid-template-columns:repeat(2,1fr);gap:9cqw;align-content:start;background:linear-gradient(170deg,#ff9a77,#d9503a)}
+.sc::after{content:"";position:absolute;top:5cqw;left:36cqw;width:28cqw;height:7cqw;border-radius:9cqw;background:#060f10}
+.an .scr{background:linear-gradient(170deg,#8fd3b5,#2b8a72)}.an .sc::after{left:46cqw;width:8cqw;height:8cqw}
+.mac .sc,.win .sc{aspect-ratio:1.55;border-radius:clamp(5px,1vw,12px)}
+.mac .scr,.win .scr{grid-template-columns:repeat(5,1fr);gap:5cqw;padding:10cqw 8cqw 0;background:linear-gradient(170deg,#f3d9c4,#e58a68)}
+.win .scr{background:linear-gradient(170deg,#7fc4d6,#2a718c)}
+.mac .sc::after{top:0;left:42cqw;width:16cqw;height:4cqw;border-radius:0 0 2cqw 2cqw}
+.win .sc::after{top:auto;bottom:0;left:0;width:100%;height:6cqw;border-radius:0;background:#0b2a35cc}
+.mac i{display:block;width:114%;height:clamp(5px,1vw,11px);background:linear-gradient(#dfe8e7,#8fa4a3);border-radius:2px 2px 9px 9px}
+.win i{display:block;width:34%;height:clamp(10px,2.4vw,26px);background:linear-gradient(90deg,#7d9392,#c5d2d1 40%,#7d9392);clip-path:polygon(22% 0,78% 0,84% 78%,100% 78%,100% 100%,0 100%,0 78%,16% 78%)}
+.board{height:clamp(8px,1.2vw,14px);background:linear-gradient(#ffffff70,#ffffff24);border-radius:3px;max-width:980px;margin:auto}
+.tabs{display:flex;justify-content:center;gap:clamp(4px,1vw,10px);padding-block:16px 26px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 14px;border-radius:99px;color:#fff;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--coral);color:#22100b}
+</style>
+<header class="top"><nav class="w"><a href="#store">Lahbib.AI Store</a>
+<button id="favb" aria-pressed="false" aria-label="Mes favoris"><svg class="i" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.500A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button>
+
+</nav></header>
+
+<main id="home">
+<section class="hero"><div class="w"><h1>Toutes mes apps, sur tous tes écrans</h1><p>Choisis ton appareil pour voir ce que tu peux y installer.</p>
+<div class="shelf" id="shelf">
+<button class="dev mac" data-p="mac" aria-label="Voir les apps macOS"><div class="sc"><div class="scr"></div></div><i></i></button>
+<button class="dev ph ios" data-p="ios" aria-label="Voir les apps iOS"><div class="sc"><div class="scr"></div></div></button>
+<button class="dev ph an" data-p="android" aria-label="Voir les apps Android"><div class="sc"><div class="scr"></div></div></button>
+<button class="dev win" data-p="win" aria-label="Voir les apps Windows"><div class="sc"><div class="scr"></div></div><i></i></button>
+</div><div class="board"></div><div class="tabs" id="tabs"></div></div></section>
+
+<style>
+.feat{padding-block:clamp(28px,4vw,52px) 0}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:18px;padding-bottom:8px}
+.fc{flex:0 0 min(86%,440px);scroll-snap-align:start;min-height:230px;border-radius:26px;padding:24px;color:#fff;text-align:left;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none}
+.fc .ic{position:absolute;width:190px;right:-26px;top:-30px;transform:rotate(9deg);box-shadow:0 14px 0 #0002,inset 0 2px 0 #ffffff66}
+.fc h3{font-size:27px;max-width:75%}.fc p{max-width:34ch;margin-top:6px}
+.fc h3,.fc p{position:relative;z-index:1}@media(max-width:600px){.fc .ic{width:132px;right:-14px;top:-18px}.tabs{gap:0}.tabs button{padding:0 10px;font-size:15px}}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:clamp(32px,4vw,56px)}.bar h2{margin-right:auto;width:100%}
+.se{flex:1 1 220px;display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:99px;padding:0 18px;height:48px}.se input{border:0;background:none;outline:0;width:100%;height:100%;font-size:16px}.se:focus-within{outline:3px solid var(--coral)}
+select{height:48px;border-radius:99px;border:0;background:var(--soft);padding:0 16px;font-size:16px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));column-gap:40px;margin-top:10px}
+.row{display:flex;gap:14px;align-items:center;padding-block:16px;border-bottom:1px solid var(--line)}
+.row>a:first-child{display:flex;gap:14px;align-items:center;flex:1;text-decoration:none}.row .ic{width:68px}
+.row h3{font-size:18px;line-height:1.2}.row p{color:var(--mute);font-size:14.500px;line-height:1.35;margin-top:3px}
+.row .b{padding:0 16px}.row small{font-size:13px;color:var(--mute)}
+.empty{padding:44px 0;color:var(--mute);max-width:52ch}.empty h3{color:var(--ink);font-size:22px;margin-bottom:8px}
+footer{background:var(--petrol);color:#c3dad9;margin-top:72px}footer .w{padding-block:30px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}footer b{color:#fff}
+</style>
+<section class="feat w" id="featw" hidden><h2>À la une</h2><div class="rail" id="feat" tabindex="0" aria-label="Apps à la une"></div></section>
+<section class="w"><div class="bar"><h2 id="lt">Toutes les apps</h2>
+<label class="se"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4"/></svg><input id="q" type="search" placeholder="Rechercher une app" aria-label="Rechercher"></label>
+<select id="cat" aria-label="Catégorie"></select><select id="sort" aria-label="Trier"><option value="new">Récentes</option><option value="az">De A à Z</option></select></div>
+<div class="list" id="list"></div><div class="empty" id="empty"><h3>Chargement du catalogue…</h3></div></section>
+</main>
+
+<style>
+.dh{color:#fff;padding-block:18px 40px}.dh .w>a{display:inline-flex;min-height:44px;align-items:center;gap:6px;text-decoration:none;font-weight:600}
+.dt{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center;margin-top:16px}.dt .ic{width:clamp(104px,20vw,176px);box-shadow:0 12px 0 #0002,inset 0 2px 0 #ffffff66}
+.dt>div:nth-child(2){flex:1 1 260px}.dt h1{font-size:clamp(32px,5vw,50px)}.dt p{margin-top:8px;font-size:18px}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.act .b{background:#fff;color:#101c1d}.act .b.g{background:#0000004d;color:#fff}
+.db{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px 56px;padding-top:36px}@media(max-width:760px){.db{grid-template-columns:minmax(0,1fr)}}
+.db h2{font-size:24px;margin-bottom:12px}.db section+section{margin-top:34px}.db .tx{white-space:pre-line;max-width:66ch}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.shots img{height:min(440px,62vh);border-radius:18px;scroll-snap-align:start;flex:none;max-width:86%;object-fit:contain;background:var(--soft)}
+.pl{padding-block:14px;border-bottom:1px solid var(--line)}.pl>div{display:flex;align-items:center;gap:12px}.pl>div>span{flex:1}.pl b{display:block}.pl small{color:var(--mute);font-size:14px}.pl .b{padding:0 16px}
+details{font-size:15px;margin-top:6px}summary{cursor:pointer;min-height:36px;display:flex;align-items:center;color:var(--mute);text-decoration:underline;text-underline-offset:3px}ol{margin:4px 0 0;padding-left:22px}
+</style>
+<main id="det" hidden></main>
+<footer><div class="w"><b>Lahbib.AI Store</b><span>Développé par Lahbib.AI</span></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),ok=u=>/^https:\/\//i.test(u||''),aid=x=>/^[\w./-]+$/.test(x||'')?x:'';
+const P={ios:'iOS',android:'Android',mac:'macOS',win:'Windows'},K=Object.keys(P);
+const G={
+mind:'<circle cx="12" cy="12" r="3"/><circle cx="4.500" cy="5" r="2"/><circle cx="19.500" cy="5" r="2"/><circle cx="4.500" cy="19" r="2"/><circle cx="19.500" cy="19" r="2"/><path d="m6 6.500 3.800 3.400M18 6.500l-3.800 3.400M6 17.500l3.800-3.400M18 17.500l-3.800-3.400"/>',
+bot:'<rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 8V4M9 12.500v1.500M15 12.500v1.500M2 12v3M22 12v3"/>',
+leaf:'<path d="M5 19C4 9 10 4 20 4c0 10-5 16-13 14M5 21c1-6 4-9 9-11"/>',
+fry:'<path d="M5 10h14l-2 11H7zM7 10V5h2.500v5M10.800 10V3h2.500v7M14.600 10V5H17v5"/>',
+home:'<path d="m3 11 9-8 9 8M5.500 9.500V20h13V9.500M10 20v-6h4v6"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.500 8 6 8-6"/>',
+cart:'<path d="M3 4h2.500l2.300 11h10l2.200-8H6.300"/><circle cx="9" cy="19.500" r="1.400"/><circle cx="16.500" cy="19.500" r="1.400"/>',
+cal:'<rect x="3.500" y="5" width="17" height="15" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4M8 14h3M13.500 14h2.500"/>',
+pot:'<path d="M5 10h14v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM3 13h2M19 13h2M4 10h16M9 7c0-2 1.500-1.500 1.500-3.500M13.500 7c0-2 1.500-1.500 1.500-3.500"/>',
+game:'<rect x="2.500" y="7" width="19" height="11" rx="5.500"/><path d="M8 10.500v4M6 12.500h4M15 11.500h.01M17.500 13.500h.01"/>',
+play:'<rect x="3" y="4.500" width="18" height="15" rx="4"/><path d="m10.500 9 4.500 3-4.500 3z"/>',
+music:'<path d="M9 18V5l10-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>',
+book:'<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>',
+car:'<path d="M3 16v-3l2.500-1.500L7.500 7h9l2 4.500L21 13v3zM5.500 11.500h13"/><circle cx="7.500" cy="16.500" r="1.800"/><circle cx="16.500" cy="16.500" r="1.800"/>',
+tool:'<path d="M14.500 6.500a4 4 0 0 1 5-2.500l-2.500 2.500.5 2 2 .5L22 6.500a4.500 4.500 0 0 1-6.500 5L8 19a2.100 2.100 0 0 1-3-3l7.500-7.500a4 4 0 0 1 2-2z"/>',
+star:'<path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/>'};
+const H={ // étapes d'installation selon le type de lien
+web:['Ouvre le lien dans ton navigateur.','iPhone : Partager, puis « Sur l’écran d’accueil ». Android et ordinateur : menu du navigateur, puis « Installer ».'],
+ios:['Télécharge le fichier .ipa.','Installe-le avec AltStore ou Xcode et ton identifiant Apple.','Avec un compte gratuit, renouvelle l’installation tous les 7 jours.'],
+android:['Télécharge le fichier .apk.','Autorise ton navigateur à installer des apps quand Android le demande.','Ouvre le fichier, puis touche Installer.'],
+mac:['Ouvre le fichier téléchargé et suis l’installation.','Si macOS bloque l’app : Réglages Système, Confidentialité et sécurité, puis « Ouvrir quand même ».'],
+win:['Lance le fichier téléchargé.','Si SmartScreen s’affiche : Informations complémentaires, puis Exécuter quand même.']};
+const store=/apps\.apple\.com|testflight\.apple|play\.google\.com|apps\.microsoft\.com/;
+const ua=navigator.userAgent,me=/iPhone|iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':/Mac/.test(ua)?'mac':/Windows/.test(ua)?'win':'';
+let pub=[],plat='',fav=[],onlyFav=false,state='load';
+try{fav=JSON.parse(localStorage.getItem('store-fav'))||[]}catch{}
+const all=()=>pub,col=a=>/^#[0-9a-f]{6}$/i.test(a.col)?a.col:'#0c6a6c';
+const bg=a=>`background:linear-gradient(165deg,color-mix(in oklab,${col(a)},#fff 14%),color-mix(in oklab,${col(a)},#000 16%))`;
+const bgd=a=>`background:color-mix(in oklab,${col(a)},#000 30%)`;
+const svg=g=>`<svg viewBox="0 0 24 24" aria-hidden="true">${G[g]||G.star}</svg>`;
+const icon=a=>`<div class="ic" style="${bg(a)}">${aid(a.icon)?`<img src="${aid(a.icon)}" alt="">`:svg(a.glyph)}</div>`;
+const has=(a,p)=>ok(a.links?.[p]?.url)||ok(a.web);
+const plats=a=>[...K.filter(p=>ok(a.links?.[p]?.url)).map(p=>P[p]),...(ok(a.web)?['Web']:[])].join(', ')||'Bientôt disponible';
+const go=a=>{const p=plat||me,u=a.links?.[p]?.url;return ok(u)?[u,'Obtenir']:ok(a.web)?[a.web,'Ouvrir']:null};
+const btn=(l,c='')=>`<a class="b ${c}" href="${E(l[0])}" target="_blank" rel="noopener">${l[1]}</a>`;
+
+function home(){
+ const A=all(),q=$('q').value.trim().toLowerCase(),c=$('cat').value;
+ $('tabs').innerHTML=['',...K].map(p=>`<button data-p="${p}" aria-pressed="${plat===p}">${p?P[p]:'Toutes'}</button>`).join('');
+ document.querySelectorAll('.dev').forEach(d=>{const p=d.dataset.p,n=d.classList.contains('ph')?8:10;d.querySelector('.scr').innerHTML=A.filter(a=>has(a,p)).slice(0,n).map(icon).join('')});
+ const cs=[...new Set(A.map(a=>a.cat).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+ $('cat').innerHTML='<option value="">Catégories</option>'+cs.map(x=>`<option ${x===c?'selected':''}>${E(x)}</option>`).join('');
+ 
+ const F=A.filter(a=>a.feat&&(!plat||has(a,plat)));$('featw').hidden=!F.length||onlyFav||!!q;
+ $('feat').innerHTML=F.map(a=>`<a class="fc" href="#app-${E(a.id)}" style="${bgd(a)}">${icon(a)}<h3>${E(a.name)}</h3><p>${E(a.tag)}</p></a>`).join('');
+ const L=A.filter(a=>(!plat||has(a,plat))&&(!c||a.cat===c)&&(!onlyFav||fav.includes(a.id))&&(!q||[a.name,a.tag,a.cat,a.desc].join(' ').toLowerCase().includes(q)));
+ L.sort($('sort').value==='az'?(a,b)=>a.name.localeCompare(b.name,'fr'):(a,b)=>(b.at||0)-(a.at||0));
+ $('lt').textContent=onlyFav?'Mes favoris':plat?'Apps pour '+P[plat]:'Toutes les apps';
+ $('favb').setAttribute('aria-pressed',onlyFav);
+ $('list').innerHTML=L.map(a=>{const l=go(a);return`<div class="row"><a href="#app-${E(a.id)}">${icon(a)}<div><h3>${E(a.name)}</h3><p>${E(a.tag)}</p><small>${E(plats(a))}</small></div></a>${l?btn(l,'g'):`<a class="b g" href="#app-${E(a.id)}">Voir</a>`}</div>`}).join('');
+ $('empty').hidden=!!L.length;
+ if(!L.length)$('empty').innerHTML=state==='load'?'<h3>Chargement du catalogue…</h3>':state==='off'?'<h3>Le catalogue ne s’affiche pas</h3>Vérifie ta connexion, puis recharge la page.':!A.length?'<h3>Le store est vide</h3>'+'Les premières apps arrivent bientôt.':onlyFav?'<h3>Aucun favori</h3>Ouvre une app et touche Favori pour la retrouver ici.':'<h3>Aucune app trouvée</h3>Essaie un autre mot, une autre catégorie ou un autre appareil.';
+}
+function detail(a){
+ const l=go(a),f=fav.includes(a.id);
+ const R=[...K.filter(p=>ok(a.links?.[p]?.url)).map(p=>({n:P[p],u:a.links[p].url,s:[a.links[p].ver&&'Version '+a.links[p].ver,a.links[p].req].filter(Boolean).join(', '),h:store.test(a.links[p].url)?null:H[p],t:'Obtenir'})),...(ok(a.web)?[{n:'Web app',u:a.web,s:'iPhone, Android, Mac et PC',h:H.web,t:'Ouvrir'}]:[])];
+ $('det').innerHTML=`<div class="dh" style="${bgd(a)}"><div class="w"><a href="#store"><svg class="i" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>Toutes les apps</a><div class="dt">${icon(a)}<div><h1>${E(a.name)}</h1><p>${E(a.tag)}</p><div class="act">${l?btn(l):''}<button class="b g" data-fav="${E(a.id)}" aria-pressed="${f}">${f?'Retirer des favoris':'Favori'}</button></div></div></div></div></div>
+ <div class="w db"><div>${a.shots?.length?`<section><h2>Aperçu</h2><div class="shots" tabindex="0" aria-label="Captures d’écran">${a.shots.filter(aid).map((s,i)=>`<img src="${aid(s)}" alt="Capture ${i+1} de ${E(a.name)}">`).join('')}</div></section>`:''}
+ <section><h2>Description</h2><p class="tx">${E(a.desc||a.tag)}</p></section>${a.news?`<section><h2>Nouveautés</h2><p class="tx">${E(a.news)}</p></section>`:''}</div>
+ <div><section><h2>Installer</h2>${R.map(r=>`<div class="pl"><div><span><b>${r.n}</b><small>${E(r.s)}</small></span>${btn([r.u,r.t],'g')}</div>${r.h?`<details><summary>Comment installer</summary><ol>${r.h.map(x=>`<li>${x}</li>`).join('')}</ol></details>`:''}</div>`).join('')||'<p>Bientôt disponible.</p>'}</section>${a.cat?`<section><h2>Catégorie</h2><p>${E(a.cat)}</p></section>`:''}</div></div>`;
+}
+let last=null;
+function render(){
+ const m=location.hash.match(/^#app-([\w-]+)$/),a=m&&all().find(x=>x.id===m[1]);
+ $('home').hidden=!!a;$('det').hidden=!a;if(a)detail(a);else home();
+ 
+ const k=a?a.id:'';if(last!==null&&last!==k)scrollTo(0,0);last=k;
+}
+addEventListener('hashchange',render);
+for(const i of['shelf','tabs'])$(i).addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;plat=b.dataset.p;home();if(i==='shelf')$('lt').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
+$('q').oninput=$('cat').onchange=$('sort').onchange=home;
+$('favb').onclick=()=>{onlyFav=!onlyFav;if(location.hash.startsWith('#app-'))location.hash='store';else render();if(onlyFav)$('lt').scrollIntoView({block:'start'})};
+$('det').onclick=e=>{const f=e.target.closest('[data-fav]');
+ if(f){const i=f.dataset.fav;fav=fav.includes(i)?fav.filter(x=>x!==i):[...fav,i];try{localStorage.setItem('store-fav',JSON.stringify(fav))}catch{}render()}};
+
+/* Catalogue : apps.json. Les liens avec "repo" suivent la dernière version publiée sur GitHub Releases. */
+async function rel(repo){
+ const k='rel-'+repo;try{const c=JSON.parse(sessionStorage.getItem(k));if(c&&Date.now()-c.t<6e5)return c.d}catch{}
+ const x=await fetch(`https://api.github.com/repos/${repo}/releases?per_page=30`);if(!x.ok)throw 0;
+ const d=(await x.json()).filter(v=>!v.draft).map(v=>({ver:v.tag_name.replace(/^[^0-9]*/,''),at:v.published_at,as:v.assets.map(a=>[a.name,a.browser_download_url])}));
+ try{sessionStorage.setItem(k,JSON.stringify({t:Date.now(),d}))}catch{}return d}
+async function fresh(){
+ const L=pub.flatMap(a=>Object.values(a.links||{})).filter(l=>l.repo),R={};
+ await Promise.all([...new Set(L.map(l=>l.repo))].map(async x=>{try{R[x]=await rel(x)}catch{}}));
+ for(const l of L)for(const v of R[l.repo]||[]){const f=v.as.find(a=>a[0].toLowerCase().endsWith(l.file));if(f){l.url=f[1];l.ver=v.ver;break}}
+ render()}
+async function data(){
+ try{const x=await fetch('apps.json',{cache:'no-cache'});if(!x.ok)throw 0;pub=(await x.json()).map((a,i)=>({at:-i,...a}));state='ok'}catch{state='off'}
+ render();if(state==='ok')fresh()}
+render();data();
+}</script></body></html>
