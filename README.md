@@ -25,7 +25,8 @@ Dans `apps.json`, pour chaque app :
 
 - `price` : prix TTC, par exemple `14.99` ; `0` pour une app gratuite
 - `plan` : `unique`, `mois` ou `an`
-- `buy` : lien de paiement donné par ton prestataire ; `trial` : lien d'essai, facultatif
+- `sale` : `true` pour une app en vente (plus de téléchargement gratuit sur le store)
+- `buy` : lien de paiement PayPal, créé dans « Liens et boutons de paiement » ; `trial` : lien d'essai, facultatif
 
 Dans `shop.json` : tes informations de vendeur, l'hébergeur, le prestataire de paiement, puis `open` à `true`.
 La boutique reste fermée tant qu'une information obligatoire manque.

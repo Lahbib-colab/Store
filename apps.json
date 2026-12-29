@@ -6,21 +6,13 @@
     "cat": "Productivité",
     "col": "#3a35c8",
     "feat": true,
-    "desc": "Construis tes schémas en étoile, en arbre ou en organigramme, puis suis tes projets en tableau, en Kanban ou en chronologie.\n\nImporte tes dépôts GitHub en schémas. Sur iPhone et iPad, MindFlow Suivi reprend le suivi de tes projets, avec Handoff.",
+    "desc": "Construis tes schémas en étoile, en arbre ou en organigramme, puis suis tes projets en tableau, en Kanban ou en chronologie.\n\nImporte tes dépôts GitHub en schémas.",
     "links": {
       "mac": {
-        "url": "https://github.com/Lahbib-colab/MindFlowStudio/releases/download/v2.7.2/MindFlow_Studio.dmg",
         "ver": "2.7.2",
         "req": "macOS 10.15 ou plus",
         "repo": "Lahbib-colab/MindFlowStudio",
         "file": ".dmg"
-      },
-      "ios": {
-        "url": "https://github.com/Lahbib-colab/MindFlowStudio/releases/download/ios-v2.8.0/MindFlow_Suivi_iOS.ipa",
-        "ver": "2.8.0",
-        "req": "iOS 15 ou plus",
-        "repo": "Lahbib-colab/MindFlowStudio",
-        "file": ".ipa"
       }
     },
     "icon": "icons/mindflow-studio.png",
@@ -52,19 +44,13 @@
         "h": 1000,
         "title": "Suivi en Kanban",
         "text": "Fais glisser les cartes d’À faire à Terminé."
-      },
-      {
-        "src": "shots/mindflow-studio-iphone.webp",
-        "w": 640,
-        "h": 1391,
-        "title": "MindFlow Suivi sur iPhone",
-        "text": "Le suivi de tes projets, adapté au téléphone."
       }
     ],
     "price": 0,
     "plan": "unique",
     "buy": "",
-    "trial": ""
+    "trial": "",
+    "sale": true
   },
   {
     "id": "bud-premium",
@@ -76,7 +62,6 @@
     "desc": "BUDs, un petit compagnon blanc, vit dans le notch et déplie à la demande son tableau de bord : chat, courrier, musique, météo, maison connectée, stockage et nettoyage.\n\nÉcrit en Swift natif, sans télémétrie, pour Mac Intel et Apple Silicon.",
     "links": {
       "mac": {
-        "url": "https://github.com/Lahbib-colab/bud-premium/releases/download/v26.57/BUD-Premium-26.57.dmg",
         "ver": "26.57",
         "req": "macOS 12 ou plus",
         "repo": "Lahbib-colab/bud-premium",
@@ -104,142 +89,7 @@
     "price": 0,
     "plan": "unique",
     "buy": "",
-    "trial": ""
-  },
-  {
-    "id": "lawnnotifier",
-    "name": "LawnNotifier",
-    "tag": "Planifie ta tonte et reçois un rappel",
-    "cat": "Maison et jardin",
-    "col": "#2c7a45",
-    "feat": true,
-    "web": "https://lahbib-colab.github.io/Garden2/",
-    "desc": "Planifie tes tontes selon la météo, reçois une notification le jour venu et garde l’historique.\n\nConseils de saison, export vers le calendrier et statistiques de tonte.",
-    "links": {
-      "ios": {
-        "repo": "Lahbib-colab/LawnNotifier",
-        "file": ".ipa"
-      }
-    },
-    "icon": "icons/lawnnotifier.png",
-    "shots": [
-      {
-        "src": "shots/lawnnotifier-planifier.webp",
-        "w": 640,
-        "h": 1391,
-        "title": "Prochaine tonte",
-        "text": "La date conseillée, selon ta dernière tonte et la météo du jour."
-      },
-      {
-        "src": "shots/lawnnotifier-meteo.webp",
-        "w": 640,
-        "h": 1391,
-        "title": "Météo",
-        "text": "Température, vent, humidité et prévisions de la semaine."
-      },
-      {
-        "src": "shots/lawnnotifier-historique.webp",
-        "w": 640,
-        "h": 1391,
-        "title": "Historique",
-        "text": "Toutes tes tontes et l’intervalle moyen entre deux passages."
-      },
-      {
-        "src": "shots/lawnnotifier-conseils.webp",
-        "w": 640,
-        "h": 1391,
-        "title": "Conseils",
-        "text": "Des astuces adaptées à la saison."
-      }
-    ],
-    "price": 0,
-    "plan": "unique",
-    "buy": "",
-    "trial": ""
-  },
-  {
-    "id": "ma-maison",
-    "name": "Ma maison",
-    "tag": "Ta maison connectée en 3D",
-    "cat": "Maison et jardin",
-    "col": "#1f4fa8",
-    "feat": false,
-    "web": "https://lahbib-colab.github.io/Homekits/",
-    "desc": "Un tableau de bord domotique autour d’une maison 3D interactive.\n\nDessine ton plan, pièces, murs et meubles compris : la maison 3D se met à jour en direct. Fonctionne hors ligne.",
-    "links": {},
-    "icon": "icons/ma-maison.png",
-    "shots": [
-      {
-        "src": "shots/ma-maison-maison.webp",
-        "w": 640,
-        "h": 1391,
-        "title": "La maison en 3D",
-        "text": "Fais tourner la maison et vois l’état de chaque pièce."
-      },
-      {
-        "src": "shots/ma-maison-automatisations.webp",
-        "w": 640,
-        "h": 1391,
-        "title": "Automatisations",
-        "text": "Des scénarios en un geste et des actions programmées."
-      },
-      {
-        "src": "shots/ma-maison-cameras.webp",
-        "w": 640,
-        "h": 1391,
-        "title": "Caméras et sécurité",
-        "text": "Verrouille tout et surveille les accès. Les flux affichés sont simulés."
-      },
-      {
-        "src": "shots/ma-maison-energie.webp",
-        "w": 640,
-        "h": 1391,
-        "title": "Énergie",
-        "text": "La consommation en direct, du jour et de la semaine."
-      }
-    ],
-    "price": 0,
-    "plan": "unique",
-    "buy": "",
-    "trial": ""
-  },
-  {
-    "id": "friteuse-oleoclean",
-    "name": "Friteuse Oleoclean",
-    "tag": "Guide de friture et minuteur",
-    "cat": "Cuisine",
-    "col": "#4b6a7a",
-    "feat": false,
-    "web": "https://lahbib-colab.github.io/Tefal/index.html",
-    "desc": "Guide de cuisson, minuteur avec alerte et calculateur de quantité.\n\nSuit les cycles d’huile, rappelle le filtrage Oil Box et fonctionne hors ligne.",
-    "links": {},
-    "icon": "icons/friteuse-oleoclean.png",
-    "shots": [
-      {
-        "src": "shots/friteuse-oleoclean-guide.webp",
-        "w": 640,
-        "h": 1391,
-        "title": "Guide de friture",
-        "text": "Température et durée pour chaque plat, frais ou surgelé."
-      },
-      {
-        "src": "shots/friteuse-oleoclean-minuteur.webp",
-        "w": 640,
-        "h": 1391,
-        "title": "Minuteur",
-        "text": "Règle la durée au cadran, ou passe en chronomètre."
-      },
-      {
-        "src": "shots/friteuse-oleoclean-huile.webp",
-        "w": 640,
-        "h": 1391,
-        "title": "Suivi de l’huile",
-        "text": "L’usure en un coup d’œil et le rappel de filtrage."
-      }
-    ],
-    "price": 0,
-    "plan": "unique",
-    "buy": "",
-    "trial": ""
+    "trial": "",
+    "sale": true
   }
 ]
