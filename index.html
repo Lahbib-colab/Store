@@ -41,14 +41,13 @@ nav button[aria-pressed=true]{background:#fff;color:var(--petrol)}
 .scr{position:absolute;inset:0;padding:17cqw 9cqw 0;display:grid;grid-template-columns:repeat(2,1fr);gap:9cqw;align-content:start;background:linear-gradient(170deg,#ff9a77,#d9503a)}
 .sc::after{content:"";position:absolute;top:5cqw;left:36cqw;width:28cqw;height:7cqw;border-radius:9cqw;background:#060f10}
 .an .scr{background:linear-gradient(170deg,#8fd3b5,#2b8a72)}.an .sc::after{left:46cqw;width:8cqw;height:8cqw}
-.mac .sc,.win .sc{aspect-ratio:1.55;border-radius:clamp(5px,1vw,12px)}
+.win .sc{aspect-ratio:1.55;border-radius:clamp(5px,1vw,12px)}
 .mac .scr,.win .scr{grid-template-columns:repeat(5,1fr);gap:5cqw;padding:10cqw 8cqw 0;background:linear-gradient(170deg,#f3d9c4,#e58a68)}
 .win .scr{background:linear-gradient(170deg,#7fc4d6,#2a718c)}
-.mac .sc::after{top:0;left:42cqw;width:16cqw;height:4cqw;border-radius:0 0 2cqw 2cqw}
+.mac{flex:2.9}.mac .sc{aspect-ratio:1812/1241;border:0;border-radius:0;background:none;overflow:visible}.mac .scr{inset:1.33% 10.90% 24.54% 10.51%;border-radius:1cqw;gap:4cqw;padding:7cqw 6cqw 0}.mac .sc::after{inset:0;width:100%;height:100%;border-radius:0;background:url(icons/mac.webp) center/100% 100%}
 .win .sc::after{top:auto;bottom:0;left:0;width:100%;height:6cqw;border-radius:0;background:#0b2a35cc}
-.mac i{display:block;width:114%;height:clamp(5px,1vw,11px);background:linear-gradient(#dfe8e7,#8fa4a3);border-radius:2px 2px 9px 9px}
 .win i{display:block;width:34%;height:clamp(10px,2.4vw,26px);background:linear-gradient(90deg,#7d9392,#c5d2d1 40%,#7d9392);clip-path:polygon(22% 0,78% 0,84% 78%,100% 78%,100% 100%,0 100%,0 78%,16% 78%)}
-.solo .dev{flex:0 1 460px}.solo .ph{flex-basis:190px}.solo .scr{grid-template-columns:repeat(2,22cqw)!important;justify-content:center;align-content:center!important;padding-top:4cqw!important}.board{height:clamp(8px,1.2vw,14px);background:linear-gradient(#ffffff70,#ffffff24);border-radius:3px;max-width:980px;margin:auto}
+.solo .dev{flex:0 1 460px}.solo .mac{flex-basis:680px}.solo .ph{flex-basis:190px}.solo .scr{grid-template-columns:repeat(2,17cqw)!important;justify-content:center;align-content:center!important;padding-top:4cqw!important}.board{height:clamp(8px,1.2vw,14px);background:linear-gradient(#ffffff70,#ffffff24);border-radius:3px;max-width:980px;margin:auto}
 .solo~.board{margin-bottom:34px}.tabs{display:flex;justify-content:center;gap:clamp(4px,1vw,10px);padding-block:16px 26px;flex-wrap:wrap}
 .tabs button{min-height:44px;padding:0 14px;border-radius:99px;color:#fff;font-weight:600}
 .tabs button[aria-pressed=true]{background:var(--coral);color:#22100b}
@@ -62,7 +61,7 @@ nav button[aria-pressed=true]{background:#fff;color:var(--petrol)}
 <main id="home">
 <section class="hero"><div class="w"><h1 id="ht">Toutes mes apps, sur tous tes écrans</h1><p id="hp">Choisis ton appareil pour voir ce que tu peux y installer.</p>
 <div class="shelf" id="shelf">
-<button class="dev mac" data-p="mac" aria-label="Voir les apps macOS"><div class="sc"><div class="scr"></div></div><i></i></button>
+<button class="dev mac" data-p="mac" aria-label="Voir les apps macOS"><div class="sc"><div class="scr"></div></div></button>
 <button class="dev ph ios" data-p="ios" aria-label="Voir les apps iOS"><div class="sc"><div class="scr"></div></div></button>
 <button class="dev ph an" data-p="android" aria-label="Voir les apps Android"><div class="sc"><div class="scr"></div></div></button>
 <button class="dev win" data-p="win" aria-label="Voir les apps Windows"><div class="sc"><div class="scr"></div></div><i></i></button>
