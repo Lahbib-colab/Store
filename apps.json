@@ -23,7 +23,44 @@
         "file": ".ipa"
       }
     },
-    "icon": "icons/mindflow-studio.png"
+    "icon": "icons/mindflow-studio.png",
+    "shots": [
+      {
+        "src": "shots/mindflow-studio-etoile.webp",
+        "w": 1600,
+        "h": 1000,
+        "title": "Schéma en étoile",
+        "text": "Tes idées partent du centre, avec icônes, cases à cocher et avancement."
+      },
+      {
+        "src": "shots/mindflow-studio-organigramme.webp",
+        "w": 1600,
+        "h": 1000,
+        "title": "Organigramme",
+        "text": "La même carte en un clic, ici avec le thème sombre."
+      },
+      {
+        "src": "shots/mindflow-studio-tableau.webp",
+        "w": 1600,
+        "h": 1000,
+        "title": "Suivi en tableau",
+        "text": "Chaque tâche a son statut, sa priorité, sa version et son lien vers le schéma."
+      },
+      {
+        "src": "shots/mindflow-studio-kanban.webp",
+        "w": 1600,
+        "h": 1000,
+        "title": "Suivi en Kanban",
+        "text": "Fais glisser les cartes d’À faire à Terminé."
+      },
+      {
+        "src": "shots/mindflow-studio-iphone.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "MindFlow Suivi sur iPhone",
+        "text": "Le suivi de tes projets, adapté au téléphone."
+      }
+    ]
   },
   {
     "id": "bud-premium",
@@ -42,7 +79,24 @@
         "file": ".dmg"
       }
     },
-    "icon": "icons/bud-premium.png"
+    "icon": "icons/bud-premium.png",
+    "shots": [
+      {
+        "src": "shots/bud-premium-bud.webp",
+        "w": 1280,
+        "h": 720,
+        "title": "L’accueil de BUD",
+        "text": "L’image d’ouverture de l’app."
+      },
+      {
+        "src": "shots/bud-premium-humeurs.webp",
+        "w": 1376,
+        "h": 712,
+        "title": "Des humeurs variées",
+        "text": "BUD sourit, s’étonne, boude ou s’endort."
+      }
+    ],
+    "art": true
   },
   {
     "id": "lawnnotifier",
@@ -59,7 +113,37 @@
         "file": ".ipa"
       }
     },
-    "icon": "icons/lawnnotifier.png"
+    "icon": "icons/lawnnotifier.png",
+    "shots": [
+      {
+        "src": "shots/lawnnotifier-planifier.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "Prochaine tonte",
+        "text": "La date conseillée, selon ta dernière tonte et la météo du jour."
+      },
+      {
+        "src": "shots/lawnnotifier-meteo.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "Météo",
+        "text": "Température, vent, humidité et prévisions de la semaine."
+      },
+      {
+        "src": "shots/lawnnotifier-historique.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "Historique",
+        "text": "Toutes tes tontes et l’intervalle moyen entre deux passages."
+      },
+      {
+        "src": "shots/lawnnotifier-conseils.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "Conseils",
+        "text": "Des astuces adaptées à la saison."
+      }
+    ]
   },
   {
     "id": "ma-maison",
@@ -71,7 +155,37 @@
     "web": "https://lahbib-colab.github.io/Homekits/",
     "desc": "Un tableau de bord domotique autour d’une maison 3D interactive.\n\nDessine ton plan, pièces, murs et meubles compris : la maison 3D se met à jour en direct. Fonctionne hors ligne.",
     "links": {},
-    "icon": "icons/ma-maison.png"
+    "icon": "icons/ma-maison.png",
+    "shots": [
+      {
+        "src": "shots/ma-maison-maison.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "La maison en 3D",
+        "text": "Fais tourner la maison et vois l’état de chaque pièce."
+      },
+      {
+        "src": "shots/ma-maison-automatisations.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "Automatisations",
+        "text": "Des scénarios en un geste et des actions programmées."
+      },
+      {
+        "src": "shots/ma-maison-cameras.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "Caméras et sécurité",
+        "text": "Verrouille tout et surveille les accès. Les flux affichés sont simulés."
+      },
+      {
+        "src": "shots/ma-maison-energie.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "Énergie",
+        "text": "La consommation en direct, du jour et de la semaine."
+      }
+    ]
   },
   {
     "id": "friteuse-oleoclean",
@@ -83,6 +197,29 @@
     "web": "https://lahbib-colab.github.io/Tefal/index.html",
     "desc": "Guide de cuisson, minuteur avec alerte et calculateur de quantité.\n\nSuit les cycles d’huile, rappelle le filtrage Oil Box et fonctionne hors ligne.",
     "links": {},
-    "icon": "icons/friteuse-oleoclean.png"
+    "icon": "icons/friteuse-oleoclean.png",
+    "shots": [
+      {
+        "src": "shots/friteuse-oleoclean-guide.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "Guide de friture",
+        "text": "Température et durée pour chaque plat, frais ou surgelé."
+      },
+      {
+        "src": "shots/friteuse-oleoclean-minuteur.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "Minuteur",
+        "text": "Règle la durée au cadran, ou passe en chronomètre."
+      },
+      {
+        "src": "shots/friteuse-oleoclean-huile.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "Suivi de l’huile",
+        "text": "L’usure en un coup d’œil et le rappel de filtrage."
+      }
+    ]
   }
 ]
