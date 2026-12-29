@@ -48,7 +48,15 @@ nav button[aria-pressed=true]{background:#fff;color:var(--petrol)}
 .win .sc::after{top:auto;bottom:0;left:0;width:100%;height:6cqw;border-radius:0;background:#0b2a35cc}
 .win i{display:block;width:34%;height:clamp(10px,2.4vw,26px);background:linear-gradient(90deg,#7d9392,#c5d2d1 40%,#7d9392);clip-path:polygon(22% 0,78% 0,84% 78%,100% 78%,100% 100%,0 100%,0 78%,16% 78%)}
 .solo .dev{flex:0 1 460px}.solo .mac{flex-basis:680px}.solo .mac .ic{box-shadow:0 1.6cqw 3.4cqw #02101a8c,inset 0 1px 0 #ffffff59}.solo .ph{flex-basis:190px}.solo .scr{grid-template-columns:repeat(2,17cqw)!important;justify-content:center;align-content:center!important;padding-top:4cqw!important}.board{height:clamp(8px,1.2vw,14px);background:linear-gradient(#ffffff70,#ffffff24);border-radius:3px;max-width:980px;margin:auto}
-.solo~.board{margin-bottom:34px}.tabs{display:flex;justify-content:center;gap:clamp(4px,1vw,10px);padding-block:16px 26px;flex-wrap:wrap}
+.solo~.board{margin-bottom:34px}.shelf{position:relative}.pop{position:absolute;inset:0;margin:auto;width:min(100%,680px);container-type:inline-size;perspective:1100px;touch-action:pan-y;pointer-events:none}
+.pop .fc{position:absolute;left:14cqw;top:16cqw;width:72cqw;height:39cqw;min-height:0;padding:4.4cqw;border-radius:4cqw;pointer-events:auto;transition:transform .85s cubic-bezier(.3,.9,.3,1),opacity .5s,filter .6s;box-shadow:0 3.4cqw 6cqw #010b10a6,inset 0 1px 0 #ffffff40;-webkit-user-drag:none;user-select:none}
+.pop .fc .ic{width:28cqw;right:-3cqw;top:-4cqw}.pop .fc h3{font-size:max(21px,6.2cqw)}.pop .fc p{margin:1cqw 0 0;color:#fff;font-size:max(14px,2.7cqw);line-height:1.35;max-width:26ch}
+.pop .fc[data-k="0"]{z-index:3}
+.pop .fc[data-k="1"]{z-index:2;transform:translateX(45cqw) translateY(-3cqw) scale(.62) rotateY(-24deg);filter:brightness(.72)}
+.pop .fc[data-k="-1"]{z-index:2;transform:translateX(-45cqw) translateY(-3cqw) scale(.62) rotateY(24deg);filter:brightness(.72)}
+.pop .fc[data-k="x"]{z-index:1;transform:translateY(-4cqw) scale(.25);opacity:0;pointer-events:none}
+.pc{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:-22px;padding-bottom:18px}.pc button{color:#fff;width:44px;height:44px;border-radius:99px;display:grid;place-items:center}.pc button:hover{background:#ffffff1c}
+.tabs{display:flex;justify-content:center;gap:clamp(4px,1vw,10px);padding-block:16px 26px;flex-wrap:wrap}
 .tabs button{min-height:44px;padding:0 14px;border-radius:99px;color:#fff;font-weight:600}
 .tabs button[aria-pressed=true]{background:var(--coral);color:#22100b}
 </style>
@@ -65,7 +73,8 @@ nav button[aria-pressed=true]{background:#fff;color:var(--petrol)}
 <button class="dev ph ios" data-p="ios" aria-label="Voir les apps iOS"><div class="sc"><div class="scr"></div></div></button>
 <button class="dev ph an" data-p="android" aria-label="Voir les apps Android"><div class="sc"><div class="scr"></div></div></button>
 <button class="dev win" data-p="win" aria-label="Voir les apps Windows"><div class="sc"><div class="scr"></div></div><i></i></button>
-</div><div class="board"></div><div class="tabs" id="tabs"></div></div></section>
+<div class="pop" id="pop" role="group" aria-label="Apps à la une" hidden></div>
+</div><div class="board"></div><div class="pc" id="pc" hidden><button id="pcp" aria-label="App précédente"><svg class="i" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><button id="pcs" aria-label="Mettre le défilement en pause"></button><button id="pcn" aria-label="App suivante"><svg class="i" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button></div><div class="tabs" id="tabs"></div></div></section>
 
 <style>
 .feat{padding-block:clamp(28px,4vw,52px) 0}
@@ -162,16 +171,33 @@ const eur=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:/^[A-Z]{3}
 const plan=a=>a.plan==='an'?'par an':a.plan==='mois'?'par mois':'Achat unique';
 const btn=(l,c='')=>`<a class="b ${c}" href="${E(l[0])}" target="_blank" rel="noopener">${l[1]}</a>`;
 
+/* Cartes à la une qui sortent du Mac */
+let cf=[],ci=0,ck='',play=!matchMedia('(prefers-reduced-motion:reduce)').matches,hold=false,dx=null,moved=false;
+const pop=$('pop');
+function place(){const n=cf.length;[...pop.children].forEach((c,i)=>{const d=((i-ci)%n+n)%n,p=d===0?'0':n>1&&d===1?'1':n>2&&d===n-1?'-1':'x';c.dataset.k=p;c.tabIndex=p==='0'?0:-1;c.setAttribute('aria-hidden',p!=='0')})}
+function show(F){pop.hidden=!F.length;$('pc').hidden=F.length<2;const k=JSON.stringify(F.map(a=>[a.id,a.name,a.tag,a.icon,a.col]));if(k===ck)return;ck=k;
+ cf=[...F];while(F.length>1&&cf.length<4)cf.push(...F);ci=0;
+ pop.innerHTML=cf.map(a=>`<a class="fc" draggable="false" href="#app-${E(a.id)}" style="${bgd(a)}">${icon(a)}<h3>${E(a.name)}</h3><p>${E(a.tag)}</p></a>`).join('');place()}
+const step=d=>{if(cf.length>1){ci=(ci+d+cf.length)%cf.length;place()}};
+let tm=0;const arm=()=>{clearInterval(tm);tm=setInterval(()=>{if(play&&!hold&&!document.hidden&&!$('home').hidden)step(1)},3800)};
+const pp=()=>{$('pcs').innerHTML=`<svg class="i" viewBox="0 0 24 24"><path d="${play?'M9 6v12M15 6v12':'m9 6 9 6-9 6z'}"/></svg>`;$('pcs').setAttribute('aria-label',play?'Mettre le défilement en pause':'Relancer le défilement')};
+$('pcs').onclick=()=>{play=!play;pp()};$('pcp').onclick=()=>{step(-1);arm()};$('pcn').onclick=()=>{step(1);arm()};pp();arm();
+pop.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold=true});pop.addEventListener('pointerleave',()=>hold=false);
+pop.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))hold=true});pop.addEventListener('focusout',()=>hold=false);
+pop.addEventListener('pointerdown',e=>{dx=e.clientX;moved=false});
+addEventListener('pointerup',e=>{if(dx===null)return;const d=e.clientX-dx;dx=null;if(Math.abs(d)>30){moved=true;step(d<0?1:-1);arm()}});addEventListener('pointercancel',()=>dx=null);
+pop.addEventListener('click',e=>{const c=e.target.closest('.fc');if(!c)return;if(moved){e.preventDefault();moved=false;return}if(c.dataset.k!=='0'){e.preventDefault();step(+c.dataset.k);arm()}});
+
 function home(){
  const A=all(),q=$('q').value.trim().toLowerCase(),c=$('cat').value;
  $('tabs').innerHTML=['',...K.filter(p=>A.some(a=>has(a,p)))].map(p=>`<button data-p="${p}" aria-pressed="${plat===p}">${p?P[p]:'Toutes'}</button>`).join('');
  const U=K.filter(p=>A.some(a=>has(a,p)));$('tabs').hidden=U.length<2;$('shelf').classList.toggle('solo',U.length===1);
  if(U.length===1){$('ht').textContent='Mes apps pour '+P[U[0]];$('hp').textContent='Conçues et développées par Lahbib.AI.'}
- document.querySelectorAll('.dev').forEach(d=>{const p=d.dataset.p,n=d.classList.contains('ph')?8:10;d.querySelector('.scr').innerHTML=A.filter(a=>has(a,p)).slice(0,n).map(icon).join('');d.hidden=U.length>0&&!U.includes(p)});
+ document.querySelectorAll('.dev').forEach(d=>{const p=d.dataset.p,n=d.classList.contains('ph')?8:10;d.querySelector('.scr').innerHTML=A.filter(a=>has(a,p)&&!(p==='mac'&&U.length===1&&A.some(a=>a.feat))).slice(0,n).map(icon).join('');d.hidden=U.length>0&&!U.includes(p)});
  const cs=[...new Set(A.map(a=>a.cat).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
  $('cat').innerHTML='<option value="">Catégories</option>'+cs.map(x=>`<option ${x===c?'selected':''}>${E(x)}</option>`).join('');
  
- const F=A.filter(a=>a.feat&&(!plat||has(a,plat)));$('featw').hidden=!F.length||onlyFav||!!q;
+ const F=A.filter(a=>a.feat&&(!plat||has(a,plat)));const solo=U.length===1&&U[0]==='mac'&&F.length>0;$('featw').hidden=!F.length||onlyFav||!!q||solo;show(solo?F:[]);
  $('feat').innerHTML=F.map(a=>`<a class="fc" href="#app-${E(a.id)}" style="${bgd(a)}">${icon(a)}<h3>${E(a.name)}</h3><p>${E(a.tag)}</p></a>`).join('');
  const L=A.filter(a=>(!plat||has(a,plat))&&(!c||a.cat===c)&&(!onlyFav||fav.includes(a.id))&&(!on()||!$('pay').value||paid(a)===($('pay').value==='1'))&&(!q||[a.name,a.tag,a.cat,a.desc].join(' ').toLowerCase().includes(q)));
  L.sort($('sort').value==='az'?(a,b)=>a.name.localeCompare(b.name,'fr'):(a,b)=>(b.at||0)-(a.at||0));
