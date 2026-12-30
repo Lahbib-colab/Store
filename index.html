@@ -69,15 +69,16 @@ nav button[aria-pressed=true]{background:#fff;color:var(--petrol)}
 <div id="pv" hidden><div class="w"><span>Aperçu de la boutique. Les prix sont des exemples, aucun achat n’est possible.</span><a href="#ouverture">Avant d’ouvrir</a></div></div>
 <main id="home">
 <section class="hero"><div class="w"><h1 id="ht">Toutes mes apps, sur tous tes écrans</h1><p id="hp">Choisis ton appareil pour voir ce que tu peux y installer.</p>
+<div class="tabs" id="tabs"></div>
 <div class="shelf" id="shelf">
 <button class="dev mac" data-p="mac" aria-label="Voir les apps macOS"><div class="sc"><div class="scr"></div></div></button>
-<button class="dev ph ios" data-p="ios" aria-label="Voir les apps iOS"><div class="sc"><div class="scr"></div></div></button>
-<button class="dev ph an" data-p="android" aria-label="Voir les apps Android"><div class="sc"><div class="scr"></div></div></button>
+<button class="dev ph ios" data-p="ios" aria-label="Voir les apps iOS"><div class="sc"><div class="scr"></div></div><b class="cap">iPhone et iPad</b></button>
+<button class="dev ph an" data-p="android" aria-label="Voir les apps Android"><div class="sc"><div class="scr"></div></div><b class="cap">Android TV</b></button>
 <button class="dev win" data-p="win" aria-label="Voir les apps Windows"><div class="sc"><div class="scr"></div></div><i></i></button>
 <div class="pop" id="pop" role="group" aria-label="Apps à la une" hidden></div>
 </div><div class="board"></div><div class="pc" id="pc" hidden><button id="pcp" aria-label="App précédente"><svg class="i" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><button id="pcs" aria-label="Mettre le défilement en pause"></button><button id="pcn" aria-label="App suivante"><svg class="i" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button></div><div class="shelf" id="tvs" hidden></div><div class="soon" id="soon"><h2>En développement</h2><ul>
 <li id="soonwin"><div class="art lap" aria-hidden="true"><div class="scn"><em>Bientôt</em></div><div class="base"></div></div><b>PC Windows</b><small>Prochainement</small></li>
-<li id="soonatv"><div class="art atv" aria-hidden="true"><div class="scn"><em>Bientôt</em></div><div class="foot"></div><div class="box"></div></div><b>Apple TV</b><small>Prochainement</small></li></ul></div><div class="tabs" id="tabs"></div></div></section>
+<li id="soonatv"><div class="art atv" aria-hidden="true"><div class="scn"><em>Bientôt</em></div><div class="foot"></div><div class="box"></div></div><b>Apple TV</b><small>Prochainement</small></li></ul></div></div></section>
 
 <style>
 .feat{padding-block:clamp(28px,4vw,52px) 0}
@@ -157,6 +158,39 @@ mark{background:#ffd9ce;color:#7a1f08;border-radius:5px;padding:1px 6px}footer n
 .soon .atv .box{width:34%;height:10cqw;margin:2cqw 0 0 auto;border-radius:3.5cqw;background:linear-gradient(#3a4144,#0b0e10);box-shadow:0 0 0 1px #6c7a7d;position:relative}.soon .atv .box::after{content:"";position:absolute;right:4cqw;top:4.4cqw;width:1.6cqw;height:1.6cqw;border-radius:50%;background:#fff}
 .soon .scn em{font-style:normal;font-weight:700;font-size:max(11px,8cqw);padding:2cqw 5cqw;border-radius:9cqw;background:#0008;color:#fff}
 .soon li>b{font-size:.9rem}.soon li>small{font-size:.75rem;opacity:.75}
+
+/* harmonie générale */
+:root{--petrol:#0c3a3e;--glass:#ffffff12;--edge:#ffffff1f;--r:22px}
+.hero{background:radial-gradient(120% 340px at 50% 340px,#1f6a6c,#0c3a3e00),radial-gradient(90% 600px at 50% 55%,#16565944,#0c3a3e00),var(--petrol);padding-bottom:34px}
+.hero h1{padding-top:clamp(14px,3vw,36px);max-width:14em;margin-inline:auto}
+.hero p{font-size:15px}
+.tabs{width:max-content;max-width:100%;margin:18px auto 0;padding:4px;gap:2px;flex-wrap:nowrap;overflow-x:auto;background:var(--glass);border:1px solid var(--edge);border-radius:99px}
+.tabs button{min-height:40px;padding:0 14px;font-size:15px;white-space:nowrap;flex:none}
+.shelf{margin-top:30px}
+.pc{margin-top:-24px;padding-bottom:6px}
+.shelf#tvs{margin-top:8px;padding-top:12px;gap:30px 40px}
+.shelf#tvs .dev.ios{flex-basis:clamp(166px,44vw,200px)}
+.shelf#tvs .dev.tv::after{order:1}
+.cap{order:2;margin-top:12px;font:700 .9rem 'Red Hat Display',system-ui,sans-serif;color:#fff}
+.shelf#tvs .ios .scr::after{display:none}
+.soon{margin-top:40px;padding-top:28px;border-top:1px solid var(--edge)}
+.soon li{background:var(--glass);border:1px solid var(--edge);border-radius:var(--r);padding:16px 14px 14px;align-self:stretch;justify-content:flex-end;gap:6px}
+.soon li>b{font-family:'Red Hat Display',system-ui,sans-serif;margin-top:8px}
+.soon li>small{line-height:1;color:#c3dad9;opacity:1}
+.bar{padding-top:36px}
+.list{column-gap:14px;row-gap:12px;margin-top:16px}
+.row{padding:14px;border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s,transform .2s}
+.row:hover{border-color:var(--mute);transform:translateY(-2px)}
+.row .ic{width:64px}.row>a:first-child{gap:12px}
+.row .b{min-height:36px;padding:0 14px;font-size:14px}
+footer{margin-top:48px}
+.dh{background-image:linear-gradient(var(--petrol),#0c3a3e00 130px)!important}
+.shots{align-items:flex-start}
+.shots:has(.l) figure:not(.l){width:calc(min(560px,84vw)*.3)}
+.shots:has(.l) figure:not(.l) figcaption{font-size:13px}.shots:has(.l) figure:not(.l) figcaption b{font-size:14px}
+.buy{border-radius:var(--r);text-align:center}
+.db .pl{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.hero .board{display:none}.pc{margin-top:-14px}
 </style>
 <main id="doc" hidden></main>
 <footer><div class="w"><b>Lahbib.AI Store</b><nav id="legal" aria-label="Informations légales" hidden><a href="#achat">Comment acheter</a><a href="#cgv">Conditions de vente</a><a href="#mentions">Mentions légales</a></nav><span>Développé par Lahbib.AI</span></div></footer>
@@ -238,7 +272,7 @@ function home(){
  const under=U.includes('mac')?U.filter(p=>p!=='mac'):tv?['android']:[],ph=document.querySelector('.dev.ios');
  if(under.includes('ios')&&ph.parentNode!==tvs)tvs.prepend(ph);
  tvs.hidden=!under.length;$('soonwin').hidden=U.includes('win');const inShelf=U.filter(p=>!under.includes(p));$('shelf').classList.toggle('solo',inShelf.length===1);
- if(U.length&&U.length<4){const n=[...U].sort((x,y)=>(y==='mac')-(x==='mac')).map(p=>P[p]);$('ht').textContent='Mes apps pour '+(n.length>1?n.slice(0,-1).join(', ')+' et '+n.at(-1):n[0]);$('hp').textContent='Conçues et développées par Lahbib.AI.'}
+ if(U.length&&U.length<4){const n=[...U].sort((x,y)=>(y==='mac')-(x==='mac')).map(p=>P[p]);$('ht').textContent='Mes apps, sur tous tes écrans';$('hp').textContent='Pour '+(n.length>1?n.slice(0,-1).join(', ')+' et '+n.at(-1):n[0])+', par Lahbib.AI.'}
  const mf=A.filter(a=>a.feat&&has(a,'mac'));document.querySelectorAll('.dev').forEach(d=>{const p=d.dataset.p,n=d.classList.contains('ph')?8:10;const L=A.filter(a=>has(a,p)&&!(p==='mac'&&mf.length)).slice(0,n);d.querySelector('.scr').innerHTML=d.classList.contains('tv')?tvScreen(L):L.map(d.parentNode.id==='tvs'?tvTile:icon).join('');d.hidden=U.length>0&&!U.includes(p)});
  const cs=[...new Set(A.map(a=>a.cat).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
  $('cat').innerHTML='<option value="">Catégories</option>'+cs.map(x=>`<option ${x===c?'selected':''}>${E(x)}</option>`).join('');
@@ -279,7 +313,7 @@ function render(){
  const k=a?a.id:d?location.hash:'';if(last!==null&&last!==k)scrollTo(0,0);last=k;
 }
 addEventListener('hashchange',render);
-for(const i of['shelf','tvs','tabs'])$(i).addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;plat=b.dataset.p;home();if(i!=='tabs')$('lt').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
+for(const i of['shelf','tvs','tabs'])$(i).addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;plat=b.dataset.p;home();if(i!=='tabs'||plat)$('lt').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
 $('q').oninput=$('cat').onchange=$('sort').onchange=$('pay').onchange=home;
 $('favb').onclick=()=>{onlyFav=!onlyFav;if(location.hash.startsWith('#app-'))location.hash='store';else render();if(onlyFav)$('lt').scrollIntoView({block:'start'})};
 $('det').onclick=e=>{const f=e.target.closest('[data-fav]');
