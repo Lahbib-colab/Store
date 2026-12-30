@@ -123,5 +123,27 @@
     "buy": "",
     "trial": "",
     "sale": true
+  },
+  {
+    "id": "mg-tracker",
+    "name": "MG Tracker",
+    "tag": "Batterie, trajets et entretien de ta MG EHS",
+    "cat": "Auto",
+    "col": "#104680",
+    "feat": false,
+    "desc": "Le carnet de bord de la MG EHS hybride rechargeable : batterie, charge, trajets, consommation et entretien.\n\nTes données restent sur ton iPhone.\n\nApplication indépendante, sans lien avec MG Motor.",
+    "links": {
+      "ios": {
+        "ver": "1.67.0",
+        "req": "iPhone, iOS 17 ou plus"
+      }
+    },
+    "icon": "icons/mg-tracker.png",
+    "shots": [],
+    "price": 0,
+    "plan": "unique",
+    "buy": "",
+    "trial": "",
+    "sale": true
   }
 ]
