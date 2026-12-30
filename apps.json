@@ -145,5 +145,56 @@
     "buy": "",
     "trial": "",
     "sale": true
+  },
+  {
+    "id": "lawnnotifier",
+    "name": "LawnNotifier",
+    "tag": "Planifie ta tonte et reçois un rappel",
+    "cat": "Maison et jardin",
+    "col": "#2c7a45",
+    "feat": false,
+    "desc": "Planifie tes tontes selon la météo, reçois une notification le jour venu et garde l’historique.\n\nConseils de saison, export vers le calendrier et statistiques de tonte.",
+    "links": {
+      "ios": {
+        "ver": "10.0",
+        "req": "iPhone, iOS 17 ou plus"
+      }
+    },
+    "icon": "icons/lawnnotifier.png",
+    "shots": [
+      {
+        "src": "shots/lawnnotifier-planifier.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "Prochaine tonte",
+        "text": "La date conseillée, selon ta dernière tonte et la météo du jour."
+      },
+      {
+        "src": "shots/lawnnotifier-meteo.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "Météo",
+        "text": "Température, vent, humidité et prévisions de la semaine."
+      },
+      {
+        "src": "shots/lawnnotifier-historique.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "Historique",
+        "text": "Toutes tes tontes et l’intervalle moyen entre deux passages."
+      },
+      {
+        "src": "shots/lawnnotifier-conseils.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "Conseils",
+        "text": "Des astuces adaptées à la saison."
+      }
+    ],
+    "price": 0,
+    "plan": "unique",
+    "buy": "",
+    "trial": "",
+    "sale": true
   }
 ]
