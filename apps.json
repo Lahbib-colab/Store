@@ -6,13 +6,17 @@
     "cat": "Productivité",
     "col": "#3a35c8",
     "feat": true,
-    "desc": "Construis tes schémas en étoile, en arbre ou en organigramme, puis suis tes projets en tableau, en Kanban ou en chronologie.\n\nImporte tes dépôts GitHub en schémas.",
+    "desc": "Construis tes schémas en étoile, en arbre ou en organigramme, puis suis tes projets en tableau, en Kanban ou en chronologie.\n\nImporte tes dépôts GitHub en schémas.\n\nSur iPhone et iPad, MindFlow Suivi affiche le suivi de tes projets.",
     "links": {
       "mac": {
         "ver": "2.7.2",
         "req": "macOS 10.15 ou plus",
         "repo": "Lahbib-colab/MindFlowStudio",
         "file": ".dmg"
+      },
+      "ios": {
+        "ver": "2.8.0",
+        "req": "iPhone et iPad, iOS 15 ou plus"
       }
     },
     "icon": "icons/mindflow-studio.png",
@@ -44,6 +48,13 @@
         "h": 1000,
         "title": "Suivi en Kanban",
         "text": "Fais glisser les cartes d’À faire à Terminé."
+      },
+      {
+        "src": "shots/mindflow-studio-iphone.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "MindFlow Suivi sur iPhone",
+        "text": "Le suivi de tes projets, adapté au téléphone."
       }
     ],
     "price": 0,
