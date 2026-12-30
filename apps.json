@@ -91,5 +91,37 @@
     "buy": "",
     "trial": "",
     "sale": true
+  },
+  {
+    "id": "lumina-tv",
+    "name": "Lumina TV",
+    "tag": "Tes chaînes, films et séries sur Android TV",
+    "cat": "Divertissement",
+    "col": "#1a3f8f",
+    "feat": false,
+    "tv": true,
+    "desc": "Ajoute ta playlist M3U ou Xtream Codes, puis regarde le direct, les films et les séries avec la télécommande de ta TV.\n\nGuide des programmes, favoris et zapping.\n\nAucune chaîne ni aucun film n’est fourni : tu ajoutes tes propres playlists.",
+    "links": {
+      "android": {
+        "ver": "1.74",
+        "req": "Android TV 7 ou plus"
+      }
+    },
+    "icon": "icons/lumina-tv.png",
+    "shots": [
+      {
+        "src": "shots/lumina-tv-ouverture.webp",
+        "w": 1280,
+        "h": 720,
+        "title": "L’ouverture de l’app",
+        "text": "L’animation d’accueil de Lumina."
+      }
+    ],
+    "art": true,
+    "price": 0,
+    "plan": "unique",
+    "buy": "",
+    "trial": "",
+    "sale": true
   }
 ]

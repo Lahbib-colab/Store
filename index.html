@@ -56,6 +56,7 @@ nav button[aria-pressed=true]{background:#fff;color:var(--petrol)}
 .pop .fc[data-k="-1"]{z-index:2;transform:translateX(-33cqw) translateY(-2cqw) scale(.58) rotateY(24deg);filter:brightness(.72)}
 .pop .fc:is([data-k="1"],[data-k="-1"]) :is(h3,p){opacity:0}.pop .fc:is([data-k="1"],[data-k="-1"]) .ic{top:4cqw;right:1cqw}.pop .fc[data-k="-1"] .ic{right:35cqw}.pop .fc[data-k="x"]{z-index:1;transform:translateY(-4cqw) scale(.25);opacity:0;pointer-events:none}
 .pc{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:-22px;padding-bottom:18px}.pc button{color:#fff;width:44px;height:44px;border-radius:99px;display:grid;place-items:center}.pc button:hover{background:#ffffff1c}
+.shelf#tvs{margin-top:0;padding-top:4px}.dev.tv{flex:0 1 420px;width:min(78%,420px)}.dev.tv .sc{aspect-ratio:16/9;border:clamp(3px,.6vw,7px) solid #0a0f10;border-radius:8px;box-shadow:0 18px 30px #010b1080}.dev.tv .sc::after{display:none}.dev.tv .scr{display:grid;grid-template-columns:auto;place-content:center;padding:0;background:radial-gradient(70% 80% at 50% 45%,#14336f,#04060f)}.tile{display:flex;flex-direction:column;align-items:center;gap:2cqw}.tile .ic{width:22cqw}.tile b{font-size:max(12px,4.2cqw);letter-spacing:.04em}.dev.tv::after{content:"";width:34%;height:12px;background:linear-gradient(#a9bcbb,#6f8786);clip-path:polygon(38% 0,62% 0,64% 70%,100% 100%,0 100%,36% 70%)}
 .tabs{display:flex;justify-content:center;gap:clamp(4px,1vw,10px);padding-block:16px 26px;flex-wrap:wrap}
 .tabs button{min-height:44px;padding:0 14px;border-radius:99px;color:#fff;font-weight:600}
 .tabs button[aria-pressed=true]{background:var(--coral);color:#22100b}
@@ -74,7 +75,7 @@ nav button[aria-pressed=true]{background:#fff;color:var(--petrol)}
 <button class="dev ph an" data-p="android" aria-label="Voir les apps Android"><div class="sc"><div class="scr"></div></div></button>
 <button class="dev win" data-p="win" aria-label="Voir les apps Windows"><div class="sc"><div class="scr"></div></div><i></i></button>
 <div class="pop" id="pop" role="group" aria-label="Apps à la une" hidden></div>
-</div><div class="board"></div><div class="pc" id="pc" hidden><button id="pcp" aria-label="App précédente"><svg class="i" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><button id="pcs" aria-label="Mettre le défilement en pause"></button><button id="pcn" aria-label="App suivante"><svg class="i" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button></div><div class="tabs" id="tabs"></div></div></section>
+</div><div class="board"></div><div class="pc" id="pc" hidden><button id="pcp" aria-label="App précédente"><svg class="i" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><button id="pcs" aria-label="Mettre le défilement en pause"></button><button id="pcn" aria-label="App suivante"><svg class="i" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button></div><div class="shelf" id="tvs" hidden></div><div class="tabs" id="tabs"></div></div></section>
 
 <style>
 .feat{padding-block:clamp(28px,4vw,52px) 0}
@@ -158,6 +159,7 @@ const bg=a=>`background:linear-gradient(165deg,color-mix(in oklab,${col(a)},#fff
 const bgd=a=>`background:color-mix(in oklab,${col(a)},#000 30%)`;
 const svg=g=>`<svg viewBox="0 0 24 24" aria-hidden="true">${G[g]||G.star}</svg>`;
 const icon=a=>`<div class="ic" style="${bg(a)}">${aid(a.icon)?`<img src="${aid(a.icon)}" alt="">`:svg(a.glyph)}</div>`;
+const tvTile=a=>`<div class="tile">${icon(a)}<b>${E(a.name)}</b></div>`;
 const sold=a=>a.sale===true||paid(a),av=(a,p)=>ok(a.links?.[p]?.url)||(sold(a)&&!!a.links?.[p]?.ver);
 const has=(a,p)=>av(a,p)||ok(a.web);
 const plats=a=>[...K.filter(p=>av(a,p)).map(p=>P[p]),...(ok(a.web)?['Web']:[])].join(', ')||'Bientôt disponible';
@@ -191,14 +193,18 @@ pop.addEventListener('click',e=>{const c=e.target.closest('.fc');if(!c)return;if
 function home(){
  const A=all(),q=$('q').value.trim().toLowerCase(),c=$('cat').value;
  $('tabs').innerHTML=['',...K.filter(p=>A.some(a=>has(a,p)))].map(p=>`<button data-p="${p}" aria-pressed="${plat===p}">${p?P[p]:'Toutes'}</button>`).join('');
- const U=K.filter(p=>A.some(a=>has(a,p)));$('tabs').hidden=U.length<2;$('shelf').classList.toggle('solo',U.length===1);
- if(U.length===1){$('ht').textContent='Mes apps pour '+P[U[0]];$('hp').textContent='Conçues et développées par Lahbib.AI.'}
- document.querySelectorAll('.dev').forEach(d=>{const p=d.dataset.p,n=d.classList.contains('ph')?8:10;d.querySelector('.scr').innerHTML=A.filter(a=>has(a,p)&&!(p==='mac'&&U.length===1&&A.some(a=>a.feat))).slice(0,n).map(icon).join('');d.hidden=U.length>0&&!U.includes(p)});
+ const U=K.filter(p=>A.some(a=>has(a,p)));$('tabs').hidden=U.length<2;
+ const an=A.filter(a=>has(a,'android')),tv=an.length>0&&an.every(a=>a.tv),box=document.querySelector('.dev.an'),tvs=$('tvs');
+ P.android=tv?'Android TV':'Android';$('tabs').querySelectorAll('[data-p=android]').forEach(b=>b.textContent=P.android);
+ if(tv){box.classList.add('tv');box.classList.remove('ph');box.setAttribute('aria-label','Voir les apps Android TV');if(box.parentNode!==tvs)tvs.append(box)}
+ tvs.hidden=!tv;const inShelf=U.filter(p=>!(tv&&p==='android'));$('shelf').classList.toggle('solo',inShelf.length===1);
+ if(U.length===1||U.length===2){$('ht').textContent='Mes apps pour '+[...U].sort((x,y)=>(y==='mac')-(x==='mac')).map(p=>P[p]).join(' et ');$('hp').textContent='Conçues et développées par Lahbib.AI.'}
+ const mf=A.filter(a=>a.feat&&has(a,'mac'));document.querySelectorAll('.dev').forEach(d=>{const p=d.dataset.p,n=d.classList.contains('ph')?8:10;d.querySelector('.scr').innerHTML=A.filter(a=>has(a,p)&&!(p==='mac'&&mf.length)).slice(0,n).map(d.classList.contains('tv')?tvTile:icon).join('');d.hidden=U.length>0&&!U.includes(p)});
  const cs=[...new Set(A.map(a=>a.cat).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
  $('cat').innerHTML='<option value="">Catégories</option>'+cs.map(x=>`<option ${x===c?'selected':''}>${E(x)}</option>`).join('');
  
- const F=A.filter(a=>a.feat&&(!plat||has(a,plat)));const solo=U.length===1&&U[0]==='mac'&&F.length>0;$('featw').hidden=!F.length||onlyFav||!!q||solo;show(solo?F:[]);
- $('feat').innerHTML=F.map(a=>`<a class="fc" href="#app-${E(a.id)}" style="${bgd(a)}">${icon(a)}<h3>${E(a.name)}</h3><p>${E(a.tag)}</p></a>`).join('');
+ const F=A.filter(a=>a.feat&&(!plat||has(a,plat)));const rest=F.filter(a=>!mf.includes(a));$('featw').hidden=!rest.length||onlyFav||!!q;show(mf);
+ $('feat').innerHTML=rest.map(a=>`<a class="fc" href="#app-${E(a.id)}" style="${bgd(a)}">${icon(a)}<h3>${E(a.name)}</h3><p>${E(a.tag)}</p></a>`).join('');
  const L=A.filter(a=>(!plat||has(a,plat))&&(!c||a.cat===c)&&(!onlyFav||fav.includes(a.id))&&(!on()||!$('pay').value||paid(a)===($('pay').value==='1'))&&(!q||[a.name,a.tag,a.cat,a.desc].join(' ').toLowerCase().includes(q)));
  L.sort($('sort').value==='az'?(a,b)=>a.name.localeCompare(b.name,'fr'):(a,b)=>(b.at||0)-(a.at||0));
  $('lt').textContent=onlyFav?'Mes favoris':plat?'Apps pour '+P[plat]:'Toutes les apps';
@@ -233,7 +239,7 @@ function render(){
  const k=a?a.id:d?location.hash:'';if(last!==null&&last!==k)scrollTo(0,0);last=k;
 }
 addEventListener('hashchange',render);
-for(const i of['shelf','tabs'])$(i).addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;plat=b.dataset.p;home();if(i==='shelf')$('lt').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
+for(const i of['shelf','tvs','tabs'])$(i).addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;plat=b.dataset.p;home();if(i!=='tabs')$('lt').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
 $('q').oninput=$('cat').onchange=$('sort').onchange=$('pay').onchange=home;
 $('favb').onclick=()=>{onlyFav=!onlyFav;if(location.hash.startsWith('#app-'))location.hash='store';else render();if(onlyFav)$('lt').scrollIntoView({block:'start'})};
 $('det').onclick=e=>{const f=e.target.closest('[data-fav]');
