@@ -196,5 +196,27 @@
     "buy": "",
     "trial": "",
     "sale": true
+  },
+  {
+    "id": "orkestral",
+    "name": "Orkestral",
+    "tag": "Des agents qui rangent ton iPhone",
+    "cat": "Utilitaires",
+    "col": "#2b3050",
+    "feat": false,
+    "desc": "Des agents spécialistes reliés sur une toile de nœuds : repérage des mails d’arnaque, tri des mails, photos en double et rangement d’un dossier iCloud Drive.\n\nRien n’est déplacé ni supprimé sans ta validation.\n\nLes mails sont lus en IMAP, avec un mot de passe d’application.",
+    "links": {
+      "ios": {
+        "ver": "1.0.0",
+        "req": "iPhone et iPad, iOS 27 ou plus"
+      }
+    },
+    "icon": "icons/orkestral.png",
+    "shots": [],
+    "price": 0,
+    "plan": "unique",
+    "buy": "",
+    "trial": "",
+    "sale": true
   }
 ]
