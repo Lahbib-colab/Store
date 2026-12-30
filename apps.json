@@ -215,15 +215,51 @@
     "cat": "Utilitaires",
     "col": "#2b3050",
     "feat": false,
-    "desc": "Des agents spécialistes reliés sur une toile de nœuds : repérage des mails d’arnaque, tri des mails, photos en double et rangement d’un dossier iCloud Drive.\n\nRien n’est déplacé ni supprimé sans ta validation.\n\nLes mails sont lus en IMAP, avec un mot de passe d’application.",
+    "desc": "Des agents spécialistes rangent ton iPhone : mails d’arnaque et tri, doublons, photos floues et grosses vidéos, albums, contacts en double et newsletters.\n\nRien n’est déplacé ni supprimé sans ta validation.\n\nL’écran Santé note l’iPhone sur 100. Les mails sont lus en IMAP, avec un mot de passe d’application.",
     "links": {
       "ios": {
-        "ver": "1.0.0",
+        "ver": "2.1.0",
         "req": "iPhone et iPad, iOS 27 ou plus"
       }
     },
     "icon": "icons/orkestral.png",
-    "shots": [],
+    "shots": [
+      {
+        "src": "shots/orkestral-nettoyer.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "À nettoyer",
+        "text": "Vidéos lourdes, doublons et photos similaires, avec la place à gagner."
+      },
+      {
+        "src": "shots/orkestral-organiser.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "À organiser",
+        "text": "Compression, catégories de photos, mails, newsletters et contacts."
+      },
+      {
+        "src": "shots/orkestral-workflows.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "Workflows",
+        "text": "Des agents reliés sur une toile, lancés d’un bouton."
+      },
+      {
+        "src": "shots/orkestral-validation.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "Validation",
+        "text": "Chaque proposition est acceptée ou refusée avant d’agir."
+      },
+      {
+        "src": "shots/orkestral-sante.webp",
+        "w": 640,
+        "h": 1391,
+        "title": "Santé",
+        "text": "Une note sur 100 pour le stockage et l’état de l’iPhone."
+      }
+    ],
     "price": 0,
     "plan": "unique",
     "buy": "",
