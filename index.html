@@ -215,6 +215,31 @@ footer{margin-top:48px}
 #home .soon .art em{position:absolute;transform:translate(-50%,-50%);font-style:normal;font-weight:700;font-size:max(11px,7cqw);padding:1.5cqw 4cqw;border-radius:9cqw;background:#000c;color:#fff;white-space:nowrap}
 #home .soon .windows em{left:37%;top:32%}#home .soon .appletv em{left:32%;top:9%}
 #home .soon.one .art{max-width:420px}
+/* onglet Toutes : les appareils réunis, sans carrousel */
+#home .hero.all .shelf#tvs{flex-wrap:nowrap;align-items:flex-end;gap:16px;max-width:760px}
+#home .hero.all .stage.ios{flex:0 0 27%;max-width:190px}
+#home .hero.all .stage.an{flex:1 1 0;max-width:480px}
+#home .hero.all .shelf#tvs .dev.ios{flex:0 0 100%}
+@media(max-width:700px){#home .hero.all .shelf#tvs .ios .tile b{display:none!important}}
+/* transitions des carrousels : même rythme, un geste par appareil */
+#home .hero .pop .fc{transition:transform .9s cubic-bezier(.22,1,.3,1),opacity .6s ease,filter .6s ease}
+#home .hero .pop .fc[data-k="x"]{pointer-events:none}
+#home #pop .fc[data-k="1"]{transform:translateX(35cqw) translateZ(-10cqw) rotateY(-46deg) scale(.66);filter:brightness(.6) saturate(.8)}
+#home #pop .fc[data-k="-1"]{transform:translateX(-35cqw) translateZ(-10cqw) rotateY(46deg) scale(.66);filter:brightness(.6) saturate(.8)}
+#home #pop .fc[data-k="x"]{transform:translateZ(-60cqw) scale(.6)}
+#home .stage .pop .fc .ic{top:-4cqw;right:-3cqw}
+#home .stage.ios .pop .fc[data-k="0"]{z-index:3;transform:none}
+#home .stage.ios .pop .fc[data-k="1"]{z-index:2;transform:translateY(-7cqw) scale(.9);filter:brightness(.78);opacity:1}
+#home .stage.ios .pop .fc[data-k="x"]{z-index:1;transform:translateY(-13cqw) scale(.8);filter:brightness(.6);opacity:.8}
+#home .stage.ios .pop .fc[data-k="-1"]{z-index:4;transform:translateY(24cqw) rotate(-6deg) scale(.94);opacity:0;filter:none;pointer-events:none}
+#home .stage.ios .pop .fc:not([data-k="0"]) :is(h3,p,.ic){opacity:0}
+#home .stage.an .pop .fc[data-k="0"]{box-shadow:0 0 0 .7cqw #fff,0 3.4cqw 6cqw #010b10a6}
+#home .stage.an .pop .fc[data-k="1"]{transform:translateX(70cqw) scale(.82);opacity:.55;filter:brightness(.7)}
+#home .stage.an .pop .fc[data-k="-1"]{transform:translateX(-70cqw) scale(.82);opacity:.55;filter:brightness(.7)}
+#home .stage.an .pop .fc[data-k="x"]{z-index:0;transform:scale(.7);opacity:0}
+.pop .fc.pic{justify-content:flex-start}.pop .fc.pic h3{font-size:max(15px,4cqw)}.pop .fc.pic p{font-size:max(11px,2.2cqw)!important;margin:0!important}
+#home .hero.all .cap{white-space:nowrap;font-size:.8rem}
+@media(prefers-reduced-motion:reduce){#home .hero .pop .fc{transition:none}}
 </style>
 <main id="doc" hidden></main>
 <footer><div class="w"><b>Lahbib.AI Store</b><nav id="legal" aria-label="Informations légales" hidden><a href="#achat">Comment acheter</a><a href="#cgv">Conditions de vente</a><a href="#mentions">Mentions légales</a></nav><span>Développé par Lahbib.AI</span></div></footer>
@@ -286,13 +311,18 @@ function carousel(pop,pc){
  pop.addEventListener('pointerdown',e=>{dx=e.clientX;moved=false});
  addEventListener('pointerup',e=>{if(dx===null)return;const d=e.clientX-dx;dx=null;if(Math.abs(d)>30){moved=true;step(d<0?1:-1);arm()}});addEventListener('pointercancel',()=>dx=null);
  pop.addEventListener('click',e=>{const c=e.target.closest('.fc');if(!c)return;if(moved){e.preventDefault();moved=false;return}if(c.dataset.k!=='0'){e.preventDefault();step(+c.dataset.k);arm()}});
- return F=>{pop.hidden=!F.length;pc.hidden=F.length<2;const k=JSON.stringify(F.map(a=>[a.id,a.name,a.tag,a.icon,a.col]));if(k===ck)return;ck=k;
+ return F=>{pop.hidden=!F.length;pc.hidden=F.length<2;const k=JSON.stringify(F.map(a=>[a.id,a.name,a.tag,a.icon,a.col,a.shot]));if(k===ck)return;ck=k;
   cf=[...F];while(F.length>1&&cf.length<4)cf.push(...F);ci=0;
-  pop.innerHTML=cf.map(a=>`<a class="fc" draggable="false" href="#app-${E(a.id)}" style="${bgd(a)}">${icon(a)}<h3>${E(a.name)}</h3><p>${E(a.tag)}</p></a>`).join('');place()};
+  pop.innerHTML=cf.map(a=>`<a class="fc${a.shot?' pic':''}" draggable="false" href="#app-${E(a.id)}" style="${a.shot?`background:linear-gradient(#000c,#0000 45%),url(${a.shot}) center/cover`:bgd(a)}">${a.shot?'':icon(a)}<h3>${E(a.name)}</h3><p>${E(a.tag)}</p></a>`).join('');place()};
 }
 const show=carousel($('pop'),$('pc'));
 for(const s of document.querySelectorAll('.stage'))cars.push([s,carousel(s.querySelector('.pop'),s.querySelector('.pc'))]);
 
+/* la TV alterne l'app et ses captures en paysage */
+const slides=(p,A)=>A.filter(a=>has(a,p)).flatMap(a=>p!=='android'?[a]:[a,...(a.shots||[]).filter(x=>+x.w>+x.h&&aid(x.src)).map(x=>({...a,shot:x.src,tag:x.title||a.tag}))]);
+/* entrée en cascade à chaque changement d'onglet */
+let seen=null;
+function enter(){if(still)return;[...document.querySelectorAll('.hero .dev,.hero .soon li,.hero .pop')].filter(e=>e.offsetParent).forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(34px) scale(.93)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'none'}],{duration:850,delay:i*130,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}))}
 function home(){
  const A=all(),q=$('q').value.trim().toLowerCase(),c=$('cat').value;
  const have=K.filter(p=>A.some(a=>has(a,p)));
@@ -305,17 +335,18 @@ function home(){
  if(under.includes('ios')&&!tvs.contains(ph))tvs.querySelector('.stage.ios .mock').prepend(ph);
  tvs.hidden=!under.length;$('soonwin').hidden=U.includes('win');const inShelf=U.filter(p=>!under.includes(p));$('shelf').classList.toggle('solo',inShelf.length===1);
  if(U.length&&U.length<4){const n=[...U].sort((x,y)=>(y==='mac')-(x==='mac')).map(p=>P[p]);$('ht').textContent='Mes apps, sur tous tes écrans';$('hp').textContent='Pour '+(n.length>1?n.slice(0,-1).join(', ')+' et '+n.at(-1):n[0])+', par Lahbib.AI.'}
- const mf=A.filter(a=>a.feat&&has(a,'mac'));document.querySelectorAll('.dev').forEach(d=>{const p=d.dataset.p,n=d.classList.contains('ph')?8:10;const L=A.filter(a=>has(a,p)&&!(p==='mac'&&mf.length)).slice(0,n);d.querySelector('.scr').innerHTML=d.classList.contains('tv')?tvScreen(L):L.map(d.closest('#tvs')?tvTile:icon).join('');d.hidden=U.length>0&&!U.includes(p)});
+ const mf=A.filter(a=>a.feat&&has(a,'mac'));document.querySelectorAll('.dev').forEach(d=>{const p=d.dataset.p,n=d.classList.contains('ph')?8:10;const L=A.filter(a=>has(a,p)&&!(p==='mac'&&mf.length&&plat)).slice(0,n);d.querySelector('.scr').innerHTML=d.classList.contains('tv')?tvScreen(L):L.map(d.closest('#tvs')?tvTile:icon).join('');d.hidden=U.length>0&&!U.includes(p)});
  /* un mockup par onglet */
  $('shelf').hidden=!!plat&&!inShelf.includes(plat);
  if(plat){document.querySelectorAll('.dev').forEach(d=>{if(d.dataset.p!==plat)d.hidden=true});if(!under.includes(plat))tvs.hidden=true}
  for(const[p,i]of Object.entries(SOON))$(i).hidden=U.includes(p)||(!!plat&&plat!==p);
  $('soon').hidden=Object.values(SOON).every(i=>$(i).hidden);$('soon').classList.toggle('one',!!plat);
- for(const[s,go]of cars){const d=s.querySelector('.dev');s.hidden=!d||d.hidden;go(s.hidden?[]:A.filter(a=>has(a,d.dataset.p)))}
+ for(const[s,go]of cars){const d=s.querySelector('.dev');s.hidden=!d||d.hidden;go(s.hidden||!plat?[]:slides(d.dataset.p,A))}
+ document.querySelector('.hero').classList.toggle('all',!plat);if(A.length&&seen!==plat){seen=plat;enter()}
  const cs=[...new Set(A.map(a=>a.cat).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
  $('cat').innerHTML='<option value="">Catégories</option>'+cs.map(x=>`<option ${x===c?'selected':''}>${E(x)}</option>`).join('');
  
- const F=A.filter(a=>a.feat&&(!plat||has(a,plat)));const rest=F.filter(a=>!mf.includes(a));$('featw').hidden=!rest.length||onlyFav||!!q;show(mf);if($('shelf').hidden)$('pc').hidden=true;
+ const F=A.filter(a=>a.feat&&(!plat||has(a,plat)));const rest=F.filter(a=>!mf.includes(a));$('featw').hidden=!rest.length||onlyFav||!!q;show(plat?mf:[]);if($('shelf').hidden)$('pc').hidden=true;
  $('feat').innerHTML=rest.map(a=>`<a class="fc" href="#app-${E(a.id)}" style="${bgd(a)}">${icon(a)}<h3>${E(a.name)}</h3><p>${E(a.tag)}</p></a>`).join('');
  const L=A.filter(a=>(!plat||has(a,plat))&&(!c||a.cat===c)&&(!onlyFav||fav.includes(a.id))&&(!on()||!$('pay').value||paid(a)===($('pay').value==='1'))&&(!q||[a.name,a.tag,a.cat,a.desc].join(' ').toLowerCase().includes(q)));
  L.sort($('sort').value==='az'?(a,b)=>a.name.localeCompare(b.name,'fr'):(a,b)=>(b.at||0)-(a.at||0));
@@ -351,7 +382,7 @@ function render(){
  const k=a?a.id:d?location.hash:'';if(last!==null&&last!==k)scrollTo(0,0);last=k;
 }
 addEventListener('hashchange',render);
-for(const i of['shelf','tvs','tabs'])$(i).addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;plat=b.dataset.p;home();if(i!=='tabs')$('lt').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
+for(const i of['shelf','tvs','tabs'])$(i).addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const was=plat;plat=b.dataset.p;home();if(i!=='tabs'&&was)$('lt').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
 $('q').oninput=$('cat').onchange=$('sort').onchange=$('pay').onchange=home;
 $('favb').onclick=()=>{onlyFav=!onlyFav;if(location.hash.startsWith('#app-'))location.hash='store';else render();if(onlyFav)$('lt').scrollIntoView({block:'start'})};
 $('det').onclick=e=>{const f=e.target.closest('[data-fav]');
