@@ -275,6 +275,7 @@ footer{margin-top:48px}
 #lb .x{grid-area:1/3}#lb .p{grid-area:2/1}#lb .n{grid-area:2/3}
 #home #shelf.solo .mac .scr:has(>:nth-child(3)){grid-template-columns:repeat(3,17cqw)!important}
 @media(min-width:1000px) and (max-width:1199px){#home .hero.all .shelf#tvs .ios .tile b{display:none!important}}
+.po{display:flex;flex-direction:column;align-items:center;line-height:1.15;white-space:nowrap}.po small{font-size:11px;font-weight:600;opacity:.75}
 </style>
 <main id="doc" hidden></main>
 <footer><div class="w"><b>Lahbib.AI Store</b><nav id="legal" aria-label="Informations légales" hidden><a href="#achat">Comment acheter</a><a href="#cgv">Conditions de vente</a><a href="#mentions">Mentions légales</a></nav><span>Développé par Lahbib.AI</span></div></footer>
@@ -325,7 +326,9 @@ let shop={seller:{},host:{},examples:{}};const prev=new URLSearchParams(location
 const NEED=[['seller.name','Ton nom ou ta raison sociale'],['seller.address','Ton adresse professionnelle'],['seller.email','Un e-mail de contact'],['seller.phone','Un numéro de téléphone'],['seller.siret','Ton numéro SIRET'],['seller.mediator','Ton médiateur de la consommation'],['host.name','Le nom de l’hébergeur du site'],['provider','Le prestataire de paiement'],['updated','La date de tes conditions de vente']];
 const val=k=>k.split('.').reduce((o,x)=>o?.[x],shop),miss=()=>NEED.filter(n=>!String(val(n[0])||'').trim());
 const on=()=>prev||(shop.open===true&&!miss().length);
-const price=a=>+a.price>0?+a.price:prev?+shop.examples?.[a.id]||0:0,paid=a=>on()&&price(a)>0;
+/* précommandes : prix affichés, aucun paiement */
+const preq=new URLSearchParams(location.search).get('precommandes')==='apercu',pre=()=>!on()&&(preq||shop.preorder?.active===true);
+const price=a=>+a.price>0?+a.price:prev?+shop.examples?.[a.id]||0:pre()?+shop.preorder?.prices?.[a.id]||0:0,paid=a=>(on()||pre())&&price(a)>0;
 const eur=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:/^[A-Z]{3}$/.test(shop.currency)?shop.currency:'EUR'}).format(n)+'';
 const plan=a=>a.plan==='an'?'par an':a.plan==='mois'?'par mois':'Achat unique';
 const btn=(l,c='')=>`<a class="b ${c}" href="${E(l[0])}" target="_blank" rel="noopener">${l[1]}</a>`;
@@ -387,12 +390,12 @@ function home(){
  L.sort($('sort').value==='az'?(a,b)=>a.name.localeCompare(b.name,'fr'):(a,b)=>(b.at||0)-(a.at||0));
  $('lt').textContent=onlyFav?'Mes favoris':plat?'Apps pour '+P[plat]:'Toutes les apps';
  $('favb').setAttribute('aria-pressed',onlyFav);
- $('list').innerHTML=L.map(a=>{const l=go(a);return`<div class="row"><a href="#app-${E(a.id)}">${icon(a)}<div><h3>${E(a.name)}</h3><p>${E(a.tag)}</p><small>${E(plats(a))}</small></div></a>${l?btn(l,'g'):`<a class="b g" href="#app-${E(a.id)}">${paid(a)?E(eur(price(a))):sold(a)?'Bientôt':'Voir'}</a>`}</div>`}).join('');
+ $('list').innerHTML=L.map(a=>{const l=go(a);return`<div class="row"><a href="#app-${E(a.id)}">${icon(a)}<div><h3>${E(a.name)}</h3><p>${E(a.tag)}</p><small>${E(plats(a))}</small></div></a>${l?btn(l,'g'):`<a class="b g" href="#app-${E(a.id)}">${paid(a)?(pre()?`<span class="po"><small>Précommande</small>${E(eur(price(a)))}</span>`:E(eur(price(a)))):sold(a)?'Bientôt':'Voir'}</a>`}</div>`}).join('');
  $('empty').hidden=!!L.length;
  if(!L.length)$('empty').innerHTML=state==='load'?'<h3>Chargement du catalogue…</h3>':SOON[plat]&&A.length&&!onlyFav&&!q&&!c?`<h3>Bientôt sur ${P[plat]}</h3>Aucune app pour le moment.`:state==='off'?'<h3>Le catalogue ne s’affiche pas</h3>Vérifie ta connexion, puis recharge la page.':!A.length?'<h3>Le store est vide</h3>'+'Les premières apps arrivent bientôt.':onlyFav?'<h3>Aucun favori</h3>Ouvre une app et touche Favori pour la retrouver ici.':'<h3>Aucune app trouvée</h3>Essaie un autre mot, une autre catégorie ou un autre appareil.';
 }
 const got=()=>shop.licenseKeys?'Le lien de téléchargement et la clé de licence arrivent par e-mail.':'Le lien de téléchargement arrive par e-mail.';
-function buyb(a,c=''){return prev?`<a class="b ${c}" href="#achat">Acheter ${E(eur(price(a)))}</a>`:paid(a)&&ok(a.buy)?btn([a.buy,'Acheter '+E(eur(price(a)))],c):'<span class="b g">Bientôt en vente</span>'}
+function buyb(a,c=''){return pre()&&paid(a)?`<span class="b g">Précommande · ${E(eur(price(a)))}</span>`:prev?`<a class="b ${c}" href="#achat">Acheter ${E(eur(price(a)))}</a>`:paid(a)&&ok(a.buy)?btn([a.buy,'Acheter '+E(eur(price(a)))],c):'<span class="b g">Bientôt en vente</span>'}
 const v=(k,t)=>{const x=String(val(k)||'').trim();return x?E(x):`<mark>${t||NEED.find(n=>n[0]===k)?.[1]||'À compléter'}</mark>`},opt=(k,t)=>String(val(k)||'').trim()?`<br>${t}${E(val(k))}`:'';
 const D={
 achat:()=>`<h1>Comment acheter</h1><ol><li>Ouvre la fiche de l’app et vérifie qu’elle est compatible avec ton appareil.</li><li>Touche Acheter. Le paiement se fait sur la page sécurisée de ${v('provider')} : ce site ne voit jamais ta carte.</li><li>Tu reçois ton reçu. ${got()}</li><li>Installe l’app${shop.licenseKeys?', puis colle ta clé au premier lancement':''}.</li></ol><h2>Un problème avec ta commande ?</h2><p>Écris à ${v('seller.email')} avec le numéro de ton reçu.</p><h2>Changer d’avis</h2><p>Les règles de rétractation sont dans les <a href="#cgv">conditions de vente</a>.</p>`,
@@ -405,7 +408,7 @@ function detail(a){
  $('det').innerHTML=`<div class="dh" style="${bgd(a)}"><div class="w"><a href="#store"><svg class="i" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>Toutes les apps</a><div class="dt">${icon(a)}<div><h1>${E(a.name)}</h1><p>${E(a.tag)}</p><div class="act">${sold(a)?buyb(a):l?btn(l):''}<button class="b g" data-fav="${E(a.id)}" aria-pressed="${f}">${f?'Retirer des favoris':'Favori'}</button></div></div></div></div></div>
  <div class="w db"><div>${a.shots?.length?`<section><h2>Aperçu</h2><div class="shots" tabindex="0" aria-label="Captures d’écran">${a.shots.map(x=>typeof x==='string'?{src:x}:x).filter(x=>aid(x.src)).map(x=>`<figure class="${+x.w>+x.h?'l':''}"><a href="${aid(x.src)}" target="_blank" rel="noopener" aria-label="Agrandir : ${E(x.title||a.name)}"><img src="${aid(x.src)}" ${+x.w&&+x.h?`width="${+x.w}" height="${+x.h}"`:''} loading="lazy" alt="${E(x.title||'Capture de '+a.name)}"></a>${x.title||x.text?`<figcaption><b>${E(x.title)}</b>${E(x.text)}</figcaption>`:''}</figure>`).join('')}</div><p class="note">${a.art?'':'Données d’exemple. '}Touche une image pour l’agrandir.</p></section>`:''}
  <section><h2>Description</h2><p class="tx">${E(a.desc||a.tag)}</p></section>${a.news?`<section><h2>Nouveautés</h2><p class="tx">${E(a.news)}</p></section>`:''}</div>
- <div>${sold(a)?`<section class="buy">${paid(a)?`<div class="pr">${E(eur(price(a)))}</div><p>${plan(a)}, prix TTC</p>`:''}${buyb(a,'c')}${ok(a.trial)?btn([a.trial,'Essayer gratuitement'],'g'):''}${paid(a)?`<p>Paiement avec ${E(shop.provider||'notre prestataire')}. ${got()} <a href="#achat">Comment acheter</a></p>`:'<p>Cette app sera proposée à l’achat, avec paiement par PayPal.</p>'}</section><section><h2>Compatible avec</h2>${R.map(r=>`<div class="pl"><div><span><b>${r.n}</b><small>${E(r.s)}</small></span></div></div>`).join('')}`:`<section><h2>Installer</h2>${R.map(r=>`<div class="pl"><div><span><b>${r.n}</b><small>${E(r.s)}</small></span>${btn([r.u,r.t],'g')}</div>${r.h?`<details><summary>Comment installer</summary><ol>${r.h.map(x=>`<li>${x}</li>`).join('')}</ol></details>`:''}</div>`).join('')||'<p>Bientôt disponible.</p>'}`}</section>${a.cat?`<section><h2>Catégorie</h2><p>${E(a.cat)}</p></section>`:''}</div></div>`;
+ <div>${sold(a)?`<section class="buy">${paid(a)?`<div class="pr">${E(eur(price(a)))}</div><p>${plan(a)}, prix TTC</p>`:''}${buyb(a,'c')}${ok(a.trial)?btn([a.trial,'Essayer gratuitement'],'g'):''}${pre()?'<p>Précommandes annoncées : le paiement n’est pas encore ouvert.</p>':paid(a)?`<p>Paiement avec ${E(shop.provider||'notre prestataire')}. ${got()} <a href="#achat">Comment acheter</a></p>`:'<p>Cette app sera proposée à l’achat, avec paiement par PayPal.</p>'}</section><section><h2>Compatible avec</h2>${R.map(r=>`<div class="pl"><div><span><b>${r.n}</b><small>${E(r.s)}</small></span></div></div>`).join('')}`:`<section><h2>Installer</h2>${R.map(r=>`<div class="pl"><div><span><b>${r.n}</b><small>${E(r.s)}</small></span>${btn([r.u,r.t],'g')}</div>${r.h?`<details><summary>Comment installer</summary><ol>${r.h.map(x=>`<li>${x}</li>`).join('')}</ol></details>`:''}</div>`).join('')||'<p>Bientôt disponible.</p>'}`}</section>${a.cat?`<section><h2>Catégorie</h2><p>${E(a.cat)}</p></section>`:''}</div></div>`;
 }
 let last=null;
 function render(){
