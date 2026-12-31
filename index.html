@@ -77,8 +77,8 @@ nav button[aria-pressed=true]{background:#fff;color:var(--petrol)}
 <button class="dev win" data-p="win" aria-label="Voir les apps Windows"><div class="sc"><div class="scr"></div></div><i></i></button>
 <div class="pop" id="pop" role="group" aria-label="Apps à la une" hidden></div>
 </div><div class="board"></div><div class="pc" id="pc" hidden></div><div class="shelf" id="tvs" hidden><div class="stage ios" hidden><div class="mock"><div class="pop" role="group" aria-label="Apps iOS"></div></div><div class="pc"></div></div><div class="stage an" hidden><div class="mock"><div class="pop" role="group" aria-label="Apps Android"></div></div><div class="pc"></div></div></div><div class="soon" id="soon"><h2>En développement</h2><ul>
-<li id="soonwin"><div class="art lap" aria-hidden="true"><div class="scn"><em>Bientôt</em></div><div class="base"></div></div><b>PC Windows</b><small>Prochainement</small></li>
-<li id="soonatv"><div class="art atv" aria-hidden="true"><div class="scn"><em>Bientôt</em></div><div class="foot"></div><div class="box"></div></div><b>Apple TV</b><small>Prochainement</small></li></ul></div></div></section>
+<li id="soonwin"><div class="art windows" aria-hidden="true"><img src="icons/mk-windows.webp" alt=""><em>Bientôt</em></div><b>PC Windows</b><small>Prochainement</small></li>
+<li id="soonatv"><div class="art appletv" aria-hidden="true"><img src="icons/mk-appletv.webp" alt=""><em>Bientôt</em></div><b>Apple TV</b><small>Prochainement</small></li></ul></div></div></section>
 
 <style>
 .feat{padding-block:clamp(28px,4vw,52px) 0}
@@ -201,6 +201,20 @@ footer{margin-top:48px}
 .shelf#tvs .stage .dev.tv{flex:0 1 100%;width:100%}
 .stage .pop .fc{top:57%}.stage.an .pop .fc{top:36%}
 .stage .pc{margin-top:2px;padding-bottom:0}
+/* mockups photo */
+#home .shelf#tvs .dev.ios::before,#home .shelf#tvs .dev.ios::after{display:none}
+#home .shelf#tvs .dev.ios .sc{aspect-ratio:262/539;border:0;border-radius:0;box-shadow:none;overflow:visible;background:url(icons/mk-iphone.webp) center/100% 100%;filter:drop-shadow(0 20px 26px #010b1099)}
+#home .shelf#tvs .dev.ios .scr{inset:2% 5.2%;border-radius:12.5cqw;overflow:hidden}
+#home .stage .dev.tv{max-width:460px}
+#home .shelf#tvs .dev.tv::after{display:none}
+#home .shelf#tvs .dev.tv .sc{aspect-ratio:620/414;border:0;border-radius:0;box-shadow:none;overflow:visible;background:url(icons/mk-androidtv.webp) center/100% 100%;filter:drop-shadow(0 20px 26px #010b1099)}
+#home .shelf#tvs .dev.tv .scr{display:none}
+#home .stage.an .pop .fc{top:42%}
+#home .soon .art{position:relative;max-width:300px}
+#home .soon .art img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 18px #010b1099)}
+#home .soon .art em{position:absolute;transform:translate(-50%,-50%);font-style:normal;font-weight:700;font-size:max(11px,7cqw);padding:1.5cqw 4cqw;border-radius:9cqw;background:#000c;color:#fff;white-space:nowrap}
+#home .soon .windows em{left:37%;top:32%}#home .soon .appletv em{left:32%;top:9%}
+#home .soon.one .art{max-width:420px}
 </style>
 <main id="doc" hidden></main>
 <footer><div class="w"><b>Lahbib.AI Store</b><nav id="legal" aria-label="Informations légales" hidden><a href="#achat">Comment acheter</a><a href="#cgv">Conditions de vente</a><a href="#mentions">Mentions légales</a></nav><span>Développé par Lahbib.AI</span></div></footer>
