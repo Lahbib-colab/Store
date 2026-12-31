@@ -23,22 +23,39 @@
   "examples": {
     "mindflow-studio": 19.99,
     "bud-premium": 14.99,
-    "lumina-tv": 9.99,
+    "lumina-tv": 2.99,
     "mg-tracker": 4.99,
     "lawnnotifier": 2.99,
-    "orkestral": 4.99,
-    "carta-studio-pro": 19.99
+    "orkestral": 39.99,
+    "carta-studio-pro": 39.99
   },
   "preorder": {
-    "active": false,
+    "active": true,
     "prices": {
       "mindflow-studio": 19.99,
       "bud-premium": 14.99,
-      "lumina-tv": 9.99,
+      "lumina-tv": [
+        {
+          "p": 2.99,
+          "plan": "mois"
+        },
+        {
+          "p": 24.99,
+          "plan": "an"
+        }
+      ],
       "mg-tracker": 4.99,
       "lawnnotifier": 2.99,
-      "orkestral": 4.99,
-      "carta-studio-pro": 19.99
+      "orkestral": [
+        {
+          "p": 1.99,
+          "plan": "mois"
+        },
+        {
+          "p": 39.99
+        }
+      ],
+      "carta-studio-pro": 39.99
     }
   }
 }
