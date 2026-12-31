@@ -211,15 +211,19 @@
   {
     "id": "orkestral",
     "name": "Orkestral",
-    "tag": "Des agents qui rangent ton iPhone",
+    "tag": "Des agents qui rangent ton iPhone et ton Mac",
     "cat": "Utilitaires",
     "col": "#2b3050",
     "feat": false,
-    "desc": "Des agents spécialistes rangent ton iPhone : mails d’arnaque et tri, doublons, photos floues et grosses vidéos, albums, contacts en double et newsletters.\n\nRien n’est déplacé ni supprimé sans ta validation.\n\nL’écran Santé note l’iPhone sur 100. Gmail peut se connecter avec Google, les autres boîtes en IMAP avec un mot de passe d’application.",
+    "desc": "Des agents spécialistes rangent ton iPhone ou ton Mac : mails d’arnaque et tri, doublons, photos floues et grosses vidéos, albums, contacts en double et newsletters.\n\nRien n’est déplacé ni supprimé sans ta validation.\n\nL’écran Santé note l’iPhone sur 100. Gmail peut se connecter avec Google, les autres boîtes en IMAP avec un mot de passe d’application.\n\nSur macOS 12, les agents travaillent avec des règles, sans l’IA d’Apple.",
     "links": {
       "ios": {
         "ver": "2.2.0",
         "req": "iPhone et iPad, iOS 27 ou plus"
+      },
+      "mac": {
+        "ver": "2.2.0",
+        "req": "macOS 12 ou plus"
       }
     },
     "icon": "icons/orkestral.png",
@@ -258,6 +262,18 @@
         "h": 1391,
         "title": "Santé",
         "text": "Une note sur 100 pour le stockage et l’état de l’iPhone."
+      },
+      {
+        "src": "shots/orkestral-mac-workflow.webp",
+        "w": 940,
+        "h": 620,
+        "title": "Workflow sur Mac"
+      },
+      {
+        "src": "shots/orkestral-mac-termine.webp",
+        "w": 940,
+        "h": 620,
+        "title": "Workflow terminé"
       }
     ],
     "price": 0,
@@ -273,11 +289,11 @@
     "cat": "Business",
     "col": "#8c2f1b",
     "feat": true,
-    "desc": "Crée et mets en page tes cartes de restaurant, puis affiche tes menus sur écran.\n\nIngrédients illustrés pour composer pizzas, burgers et tacos, avec description rédigée d’après la composition.\n\nÉcrans animés : polices, transitions, effets et vidéo de fond.",
+    "desc": "Crée et mets en page tes cartes de restaurant, puis affiche tes menus sur écran.\n\nIngrédients illustrés pour composer pizzas, burgers et tacos, avec description rédigée d’après la composition, planches, assiettes et sauces.\n\nÉcrans animés : polices, transitions, effets et vidéo de fond.",
     "links": {
       "mac": {
         "url": "",
-        "ver": "1.5",
+        "ver": "1.6",
         "req": "macOS 10.15 ou plus"
       }
     },
