@@ -265,5 +265,27 @@
     "buy": "",
     "trial": "",
     "sale": true
+  },
+  {
+    "id": "carta-studio-pro",
+    "name": "Carta Studio Pro",
+    "tag": "Cartes de restaurant et écrans d’affichage",
+    "cat": "Business",
+    "col": "#8c2f1b",
+    "feat": true,
+    "desc": "Crée et mets en page tes cartes de restaurant, puis affiche tes menus sur écran.\n\nIngrédients illustrés pour composer pizzas, burgers et tacos, avec description rédigée d’après la composition.\n\nÉcrans animés : polices, transitions, effets et vidéo de fond.",
+    "links": {
+      "mac": {
+        "url": "",
+        "ver": "1.5",
+        "req": "macOS 10.15 ou plus"
+      }
+    },
+    "icon": "icons/carta-studio-pro.png",
+    "shots": [],
+    "sale": true,
+    "glyph": "star",
+    "at": 1,
+    "web": ""
   }
 ]
