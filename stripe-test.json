@@ -1,0 +1,58 @@
+{
+ "portal": "https://billing.stripe.com/p/login/test_bJe3cngPG19i1cbf103Nm00",
+ "links": {
+  "mindflow-studio": [
+   {
+    "url": "https://buy.stripe.com/test_bJe3cngPG19i1cbf103Nm00",
+    "p": 19.99
+   }
+  ],
+  "bud-premium": [
+   {
+    "url": "https://buy.stripe.com/test_4gM28jdDu5py8EDg543Nm01",
+    "p": 14.99
+   }
+  ],
+  "carta-studio-pro": [
+   {
+    "url": "https://buy.stripe.com/test_9B628j2YQ9FO087g543Nm02",
+    "p": 39.99
+   }
+  ],
+  "mg-tracker": [
+   {
+    "url": "https://buy.stripe.com/test_14A5kvari05e4on6uu3Nm03",
+    "p": 4.99
+   }
+  ],
+  "lawnnotifier": [
+   {
+    "url": "https://buy.stripe.com/test_14AdR1dDug4c1cb6uu3Nm04",
+    "p": 2.99
+   }
+  ],
+  "orkestral": [
+   {
+    "url": "https://buy.stripe.com/test_6oUeV5bvm7xG2gfaKK3Nm06",
+    "p": 1.99,
+    "plan": "mois"
+   },
+   {
+    "url": "https://buy.stripe.com/test_8x29AL6b2dW41cb5qq3Nm05",
+    "p": 39.99
+   }
+  ],
+  "lumina-tv": [
+   {
+    "url": "https://buy.stripe.com/test_4gM7sD56Y2dm4on3ii3Nm07",
+    "p": 2.99,
+    "plan": "mois"
+   },
+   {
+    "url": "https://buy.stripe.com/test_00w8wHfLCaJSaMLaKK3Nm08",
+    "p": 24.99,
+    "plan": "an"
+   }
+  ]
+ }
+}

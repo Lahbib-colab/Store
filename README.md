@@ -37,3 +37,7 @@ Avant d'ouvrir :
 - Retirer les fichiers des apps payantes des dépôts et des releases publics.
 - Faire relire les conditions de vente.
 - Ne jamais mettre de clé secrète de paiement dans ce dépôt.
+
+## Paiement Stripe (test)
+
+Ouvrir le site avec `?paiement=test` : les fiches utilisent les liens Stripe du bac à sable (`stripe-test.json`). Sans ce paramètre, rien ne change. Ne jamais mettre de clé secrète dans ce dépôt.
